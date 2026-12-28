@@ -1,0 +1,2029 @@
+<!DOCTYPE html><html><head><style>html{font-family:'Google Sans Text Numerals','Google Sans Flex','Google Sans',sans-serif}button,input,select,textarea{font-family:inherit}</style></head><!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORTAK SHUTTLE · Datça ↔ Dalaman</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --line:#dce4ee; --line-soft:#e8eef5;
+  --text:#132238; --muted:#64748b;
+  --brand:#23587a; --brand-dark:#19425c; --brand-soft:#e6f0f8; --brand-soft-text:#1c4d6e;
+  --out-border:#1e7b4d; --out-text:#166534; --out-bg:#f0faf4;
+  --in-border:#2563a6; --in-text:#1e4d82; --in-bg:#f1f7fd;
+  --pill-bg:#e6f6ee; --pill-text:#157347;
+  --warn-bg:#fef8e1; --warn-border:#f3d886; --warn-text:#855b0b;
+  --red:#b91c1c; --red-bg:#fee2e2;
+  --onur:#3b6ee8; --mavi:#1e9c80; --datca:#c98a2c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+
+.wrap{max-width:1580px;margin:0 auto;padding:16px 22px 48px}
+
+/* Header: Brand left, buttons right in single horizontal bar */
+.top-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.brand-box{display:flex;flex-direction:column;gap:2px}
+.brand-title{margin:0;font-size:21px;font-weight:800;letter-spacing:.3px;color:var(--brand);line-height:1.1}
+.brand-sub{margin:0;font-size:12.5px;color:var(--muted)}
+.btn-cluster{display:flex;flex-wrap:wrap;align-items:center;gap:7px;justify-content:flex-end}
+
+.btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:8px 13px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:.15s;white-space:nowrap}
+.btn:hover{background:#f8fafc}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-dark)}
+.btn.soft{background:var(--brand-soft);border-color:#d2e3f2;color:var(--brand-soft-text)}
+.btn.soft:hover{background:#dae9f6}
+.btn.warn{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)}
+.btn.danger{background:var(--red-bg);border-color:#fecaca;color:var(--red)}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn.full{width:100%}
+
+/* Section Head Row: Seferler left, Period tabs right */
+.sec-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec-title{margin:0;font-size:24px;font-weight:800;color:var(--text);line-height:1.15}
+.sec-sub{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* Segmented Period Bar */
+.seg{display:inline-flex;background:#e9eff6;padding:3px;border-radius:11px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 13px;border-radius:8px;font-weight:600;font-size:12.5px;cursor:pointer}
+.seg button.active{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(15,23,42,.1)}
+
+/* Single-Row Desktop Filter Bar */
+.filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter-bar .lbl-inline{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.filter-bar input[type="date"]{width:142px;flex:0 0 auto}
+.filter-bar select{width:auto;min-width:138px;flex:0 0 auto}
+.filter-bar input[type="text"]{flex:1 1 220px;min-width:180px}
+
+input[type="date"],input[type="time"],input[type="text"],input[type="tel"],input[type="number"],select{
+  width:100%;border:1px solid var(--line);background:#fff;color:var(--text);
+  border-radius:9px;padding:8px 10px;font-size:13px;outline:none
+}
+input:focus,select:focus{border-color:var(--brand)}
+
+/* Notice box */
+.notice{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);border-radius:10px;padding:9px 13px;font-size:12px;margin:0 0 12px}
+
+/* 4 KPI Cards */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px}
+.kpi .lbl{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:22px;font-weight:800;margin-top:3px;color:var(--text);letter-spacing:-.3px}
+
+/* Strips */
+.strip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.strip-toggle{cursor:pointer;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px;color:var(--brand);display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.collapsible{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:-8px 0 14px}
+.collapsible.open{display:block}
+
+/* Side-by-Side Outbound (Left) & Inbound (Right) Containers */
+.dir-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-bottom:16px}
+.dir-box{background:var(--card);border-radius:14px;overflow:hidden;min-width:0}
+.dir-box.out{border:1.5px solid var(--out-border)}
+.dir-box.in{border:1.5px solid var(--in-border)}
+.dir-head{padding:11px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line-soft);font-weight:700;font-size:14.5px}
+.dir-box.out .dir-head{color:var(--out-text);background:var(--out-bg)}
+.dir-box.in  .dir-head{color:var(--in-text);background:var(--in-bg)}
+
+/* 3-Column Trip Card Grid inside each Direction Container (matches image-3.png) */
+.dir-list{padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+
+/* Compact Trip Card matching desktop 3-up grid */
+.trip-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0;display:flex;flex-direction:column}
+.trip-card.is-backup{border-color:#e5a93c;background:#fffdf6}
+.tc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.tc-date{font-size:11.5px;color:var(--muted)}
+.tc-time{font-size:22px;font-weight:800;line-height:1.1;margin:2px 0 5px}
+.dir-box.out .tc-time{color:var(--out-text)}
+.dir-box.in  .tc-time{color:var(--in-text)}
+.tc-route{font-size:11.5px;font-weight:700;line-height:1.3;color:var(--text)}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 8px}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:700;background:var(--pill-bg);color:var(--pill-text)}
+.pill.warn{background:var(--warn-bg);color:var(--warn-text)}
+.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.gray{background:#eef2f7;color:#475569}
+
+.tc-selects{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.tc-selects select{padding:6px 8px;font-size:12px;border-radius:8px}
+.tc-selects select.locked{background:#f8fafc;color:var(--muted)}
+
+.seat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px}
+.seat-cell{border:1px solid var(--line);border-radius:8px;padding:5px 3px;text-align:center;background:#fff}
+.seat-cell small{display:block;font-size:10px;color:var(--muted);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat-cell b{font-size:14.5px;color:var(--text)}
+
+.tc-meta{font-size:11px;color:#b45309;font-weight:600;margin-bottom:7px}
+.tc-btns{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.tc-btns .btn.sm{padding:4px 8px;font-size:11.5px}
+
+/* Bottom Pool & Rotation 2-Column Grid on Desktop */
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card h3{margin:0;font-size:18px;font-weight:800}
+.muted{color:var(--muted);font-size:12.5px}
+
+.share-line{display:grid;grid-template-columns:135px 1fr auto;align-items:center;gap:12px;padding:8px 0}
+.share-name b{display:block;font-size:14.5px}
+.share-name small{color:var(--muted);font-size:12px}
+.bar{height:8px;background:#e8eef5;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.share-val{font-size:15.5px;font-weight:800;text-align:right;white-space:nowrap}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;margin-top:4px;border-top:1px solid var(--line-soft);font-size:15.5px;font-weight:800}
+
+.adj-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.adj-row:last-child{border:0}
+.pos{color:#157347;font-weight:800}
+.neg{color:var(--red);font-weight:800}
+
+.transfer-box{background:#f0faf4;border:1px solid #bde5cd;border-radius:11px;padding:11px 13px;margin-top:12px;font-size:13px}
+.transfer-box ul{margin:6px 0 0;padding-left:18px}
+
+/* Tables inside modals / collapsibles */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:8px;color:var(--muted);font-size:11px;text-transform:uppercase;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+tr:last-child td{border:0}
+
+/* Modals */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:min(600px,100%);max-height:92vh;overflow:auto;padding:18px;box-shadow:0 20px 50px rgba(15,23,42,.25)}
+.modal.wide{width:min(860px,100%)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h3{margin:0;font-size:17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;padding:9px 11px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;color:var(--muted);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.bulk-preview{background:var(--out-bg);border:1px solid #bde5cd;color:var(--out-text);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:13px;grid-column:1 / -1}
+
+@media(max-width:1360px){
+  .dir-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:980px){
+  .dir-grid,.bottom-grid{grid-template-columns:1fr}
+  .dir-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .wrap{padding:12px 12px 44px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .dir-list{grid-template-columns:1fr}
+  .btn-cluster{justify-content:flex-start}
+  .filter-bar input[type="date"],.filter-bar select{flex:1 1 44%;width:auto}
+  .share-line{grid-template-columns:120px 1fr auto;gap:8px}
+}
+@media(max-width:520px){
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- ÜST BAŞLIK + AKSİYON ŞERİDİ (TEK SATIR DESKTOP) -->
+  <div class="top-header">
+    <div class="brand-box">
+      <h1 class="brand-title">ORTAK SHUTTLE</h1>
+      <div class="brand-sub">Datça ↔ Dalaman · Ortak operasyon</div>
+    </div>
+    <div class="btn-cluster">
+      <span class="pill" id="activeUserPill" style="cursor:pointer;padding:6px 10px" onclick="openLoginModal()">👤 Oturum</span>
+      <button class="btn" onclick="openLoginModal()">Personel girişi</button>
+      <button class="btn" onclick="openUsersModal()">Kullanıcı & yetki</button>
+      <button class="btn" onclick="openUetdsModal()">U-ETDS</button>
+      <button class="btn" onclick="exportBackup()">Yedek indir</button>
+      <button class="btn" onclick="openFleetModal()">Araç / şoför havuzu</button>
+      <button class="btn" onclick="openAuditModal()">Atama geçmişi</button>
+      <button class="btn primary" onclick="loadDemo16()">Tahmini simülasyonu yükle</button>
+      <button class="btn soft" onclick="loadDemoMonth()">1 aylık geçmiş simülasyonu</button>
+      <button class="btn soft" onclick="openResListModal()">Rezervasyon listesi</button>
+      <button class="btn primary" id="btnAddTrip" onclick="openTripModal()">+ Sefer aç</button>
+      <button class="btn soft" id="btnAddBulk" onclick="openBulkModal()">+ Toplu sefer</button>
+      <button class="btn primary" id="btnAddRes" onclick="openResModal()">+ Rezervasyon al</button>
+    </div>
+  </div>
+
+  <!-- SEFERLER BAŞLIK + DÖNEM SEÇİCİ (SOL/SAĞ) -->
+  <div class="sec-head-row">
+    <div>
+      <h2 class="sec-title">Seferler</h2>
+      <div class="sec-sub">Gidiş-geliş planı, yolcu doluluğu ve araç rotasyonu</div>
+    </div>
+    <div class="seg" id="periodSeg">
+      <button class="active" data-period="day" onclick="setPeriod('day',this)">Günlük</button>
+      <button data-period="week" onclick="setPeriod('week',this)">Haftalık</button>
+      <button data-period="month" onclick="setPeriod('month',this)">Aylık</button>
+      <button data-period="year" onclick="setPeriod('year',this)">Yıllık</button>
+    </div>
+  </div>
+
+  <!-- TEK SATIR FİLTRE ÇUBUĞU -->
+  <div class="filter-bar">
+    <span class="lbl-inline">Tarih</span>
+    <input type="date" id="fStart" onchange="render()">
+    <span class="lbl-inline">-</span>
+    <input type="date" id="fEnd" onchange="render()">
+    <select id="fDir" onchange="render()">
+      <option value="ALL">Geliş ve gidiş</option>
+      <option value="OUT">Sadece Datça → DLM</option>
+      <option value="IN">Sadece DLM → Datça</option>
+    </select>
+    <select id="fStatus" onchange="render()">
+      <option value="ALL">Bütün durumlar</option>
+      <option value="Planlandı">Planlandı</option>
+      <option value="Araç onaylandı">Araç onaylandı</option>
+      <option value="Yolda">Yolda</option>
+      <option value="Tamamlandı">Tamamlandı</option>
+    </select>
+    <select id="fPartner" onchange="render()">
+      <option value="ALL">Bütün firmalar</option>
+      <option value="ONUR">Onur Transfer (4/16)</option>
+      <option value="DATCA">Transfer Datça (5/16)</option>
+      <option value="MAVI">Mavi Transfer (7/16)</option>
+    </select>
+    <input type="text" id="fSearch" placeholder="Yolcu, telefon, uçuş veya sefer ara" oninput="render()">
+    <button class="btn" id="btnRotSettings" onclick="openSettingsModal()">Rotasyon ayarları</button>
+  </div>
+
+  <div class="notice">
+    Bu dosya tek tarayıcıda çalışan prototiptir. Veriler bu tarayıcıda saklanır; üç firmanın ortak canlı kullanımı için sunucu/veritabanı bağlantısı gerekir.
+  </div>
+
+  <!-- 4 KPI KARTI -->
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Sefer</div><div class="val" id="kTrips">0</div></div>
+    <div class="kpi"><div class="lbl">Rezervasyon / yolcu</div><div class="val" id="kResPax">0 / 0</div></div>
+    <div class="kpi" id="revKpi"><div class="lbl">Brüt satış</div><div class="val" id="kRev">₺0</div></div>
+    <div class="kpi"><div class="lbl">Boş koltuk</div><div class="val" id="kEmpty">0</div></div>
+  </div>
+
+  <!-- YAPILACAKLAR ŞERİDİ -->
+  <div class="strip">
+    <div><b id="todoTitle">Yapılacaklar (0)</b> <span id="todoSub" style="color:var(--red);font-size:13px;margin-left:6px">İşlem bekleyen yok</span></div>
+    <button class="btn sm" onclick="toggleBox('todoBox')">Göster</button>
+  </div>
+  <div class="collapsible" id="todoBox"></div>
+
+  <!-- YILLIK SEZON ÖZETİ -->
+  <button class="strip-toggle" onclick="toggleBox('seasonBox')">
+    <span>▸ Yıllık sezon özeti ve simülasyon raporu</span>
+    <span class="muted" id="seasonHint">Aç / Kapat</span>
+  </button>
+  <div class="collapsible" id="seasonBox"></div>
+
+  <!-- YAN YANA DATÇA'DAN GİDİŞ (SOL) & DATÇA'YA GELİŞ (SAĞ) -->
+  <div class="dir-grid">
+    <div class="dir-box out" id="outSection">
+      <div class="dir-head"><span>Datça'dan Gidiş</span><span id="outHeadDate"></span></div>
+      <div class="dir-list" id="outList"></div>
+    </div>
+
+    <div class="dir-box in" id="inSection">
+      <div class="dir-head"><span>Datça'ya Geliş</span><span id="inHeadDate"></span></div>
+      <div class="dir-list" id="inList"></div>
+    </div>
+  </div>
+
+  <!-- ALT KISIM: HAVUZ & ARAÇ SIRASI YAN YANA -->
+  <div class="bottom-grid">
+  <div class="card" id="poolCard">
+    <div class="card-head">
+      <div>
+        <div class="muted" style="font-size:13px;font-weight:600">Dönem brüt satışın pay oranı ön izlemesi</div>
+      </div>
+      <div class="seg" style="margin:0">
+        <button id="mPure" class="active" onclick="setDistMode('PURE')">Saf oran (4/5/7)</button>
+        <button id="mTwo" onclick="setDistMode('TWO_TIER')">2 katmanlı (Curitiba)</button>
+      </div>
+    </div>
+    <div id="poolShares"></div>
+    <div class="total-row"><span>Brüt toplam</span><span id="poolGross">₺0</span></div>
+
+    <div class="muted" style="margin:10px 0 12px">
+      Yedek hizmet bedelleri ortak gelirden düşülmez; rotasyon firması borç, fiili sağlayan firma alacak yazılır.
+    </div>
+    <div class="muted" style="font-weight:700;margin-bottom:6px">Yedek hizmet mahsuplaşması (dönem)</div>
+    <div id="backupLedger"></div>
+
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <b style="font-size:14px">Tahsilat & Pazar 23:59 Net EFT Mutabakatı</b>
+        <button class="btn sm" onclick="toggleBox('eftDetailBox')">Detay göster</button>
+      </div>
+      <div id="eftSummary"></div>
+      <div class="collapsible" id="eftDetailBox" style="margin:10px 0 0"></div>
+    </div>
+  </div>
+
+  <!-- ARAÇ SIRASI (FIFO) -->
+  <div class="card">
+    <div class="card-head">
+      <div style="flex:1;min-width:210px">
+        <h3>Araç sırası</h3>
+        <div class="muted" style="margin-top:4px">Her satır = bir gidiş-dönüş araç görevi. İlk gidiş, uygun ilk dönüşle eşleşir; firma payı bu çifti belirler.</div>
+      </div>
+      <button class="btn primary" onclick="autoPairFIFO()">Yeni seferleri<br>sıraya koy</button>
+    </div>
+    <div class="muted" style="margin-bottom:10px">
+      Pay hesabı dönem değişince sıfırlanmaz. Eşleşmiş gidiş-dönüş 1, tek yön 0,5 rotasyon eşdeğeridir. Eşleşmemiş yeni seferleri eklemek için "Yeni seferleri sıraya koy" düğmesine bas.
+    </div>
+    <div class="muted" id="planMeta" style="margin-bottom:12px;font-weight:600"></div>
+    <div id="rotationBars"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px">
+      <span class="muted" id="unassignedHint">Dönem sürüyor. 0 atanmamış sefer.</span>
+      <button class="btn sm" onclick="toggleBox('fifoTableBox')">Tur tablosu & Sıra takası</button>
+    </div>
+    <div class="collapsible" id="fifoTableBox" style="margin:10px 0 0"></div>
+  </div>
+  </div>
+</div>
+
+<!-- MODAL: YENİ / DÜZENLE SEFER -->
+<div class="modal-bg" id="tripModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="tripModalTitle">Yeni Sefer Aç</h3><button class="btn sm" onclick="closeModal('tripModal')">✕</button></div>
+    <form id="tripForm" onsubmit="saveTrip(event)">
+      <input type="hidden" id="tEditId">
+      <div class="form-grid">
+        <div class="field"><label>Tarih</label><input type="date" id="tDate" required onchange="updateSuggestedPartner()"></div>
+        <div class="field"><label>Saat</label><input type="time" id="tTime" required onchange="updateSuggestedPartner()"></div>
+        <div class="field full">
+          <label>Yön</label>
+          <select id="tDir" onchange="updateSuggestedPartner()">
+            <option value="OUT">Datça → Dalaman Havalimanı (DLM)</option>
+            <option value="IN">Dalaman Havalimanı (DLM) → Datça</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Firma Ataması (16'lık Rotasyon / FIFO)</label>
+          <select id="tPartner">
+            <option value="AUTO">Otomatik (16'lık Rotasyon / İlk Giden İlk Döner)</option>
+            <option value="ONUR">Onur Transfer (Manuel)</option>
+            <option value="DATCA">Transfer Datça (Manuel)</option>
+            <option value="MAVI">Mavi Transfer (Manuel)</option>
+          </select>
+          <small class="muted" id="tSuggestion"></small>
+        </div>
+        <div class="field full"><label>Not / Uçuş Kodu</label><input type="text" id="tNote" placeholder="Örn. TK2560 (45 dk pencere)"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn danger" id="btnDelTrip" style="display:none;margin-right:auto" onclick="deleteEditingTrip()">Seferi Sil</button>
+        <button type="button" class="btn" onclick="closeModal('tripModal')">Vazgeç</button>
+        <button type="submit" class="btn primary">Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: TOPLU SEFER AÇ -->
+<div class="modal-bg" id="bulkModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Toplu Sefer Aç</h3><button class="btn sm" onclick="closeModal('bulkModal')">✕</button></div>
+    <form id="bulkForm" onsubmit="saveBulkTrips(event)">
+      <div class="form-grid">
+        <div class="field"><label>Başlangıç Tarihi</label><input type="date" id="bStart" required onchange="updateBulkPreview()"></div>
+        <div class="field"><label>Bitiş Tarihi</label><input type="date" id="bEnd" required onchange="updateBulkPreview()"></div>
+        <div class="field full">
+          <label>Hızlı Aralık</label>
+          <div class="chips">
+            <button type="button" class="chip" onclick="setBulkRange(7)">+7 Gün</button>
+            <button type="button" class="chip" onclick="setBulkRange(15)">+15 Gün</button>
+            <button type="button" class="chip" onclick="setBulkRange(30)">+30 Gün</button>
+            <button type="button" class="chip" onclick="setBulkRange(90)">+90 Gün (3 Ay)</button>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Haftanın Günleri</label>
+          <div class="chips" id="bulkDays">
+            <button type="button" class="chip active" data-day="1" onclick="toggleChip(this)">Pzt</button>
+            <button type="button" class="chip active" data-day="2" onclick="toggleChip(this)">Sal</button>
+            <button type="button" class="chip active" data-day="3" onclick="toggleChip(this)">Çar</button>
+            <button type="button" class="chip active" data-day="4" onclick="toggleChip(this)">Per</button>
+            <button type="button" class="chip active" data-day="5" onclick="toggleChip(this)">Cum</button>
+            <button type="button" class="chip active" data-day="6" onclick="toggleChip(this)">Cmt</button>
+            <button type="button" class="chip active" data-day="0" onclick="toggleChip(this)">Paz</button>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Datça → DLM Gidiş Saatleri (virgülle ayırın)</label>
+          <input type="text" id="bOutTimes" value="05:30, 08:30, 11:30, 14:30" oninput="updateBulkPreview()">
+        </div>
+        <div class="field full">
+          <label>DLM → Datça Dönüş Saatleri (virgülle ayırın)</label>
+          <input type="text" id="bInTimes" value="10:30, 13:30, 16:30, 19:30" oninput="updateBulkPreview()">
+        </div>
+        <div class="field full">
+          <label class="check-row"><input type="checkbox" id="bAutoFIFO" checked onchange="updateBulkPreview()"><span>Gidişleri 16'lık rotasyonla dağıt, dönüşleri <b>İlk Giden İlk Döner (FIFO)</b> eşleştir</span></label>
+        </div>
+        <div class="field full">
+          <label class="check-row"><input type="checkbox" id="bSkipDup" checked><span>Aynı tarih, saat ve yönde açık sefer varsa mükerrer açma</span></label>
+        </div>
+        <div class="field full"><div class="bulk-preview" id="bulkPreview"></div></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeModal('bulkModal')">Vazgeç</button>
+        <button type="submit" class="btn primary">Toplu Seferleri Aç</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: TAM REZERVASYON FORMU -->
+<div class="modal-bg" id="resModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Shuttle Rezervasyon Formu</h3><button class="btn sm" onclick="closeModal('resModal')">✕</button></div>
+    <form id="resForm" onsubmit="saveReservation(event, false)">
+      <div class="form-grid">
+        <div class="field full"><label>Gidiş / Ana Sefer *</label><select id="rTrip" required onchange="syncResPrice()"></select></div>
+        <div class="field full">
+          <label>Dönüş Seferi (Opsiyonel — Çift Yön)</label>
+          <select id="rRetTrip" onchange="syncResPrice()"><option value="">Tek yön (Dönüş ekleme)</option></select>
+        </div>
+        <div class="field"><label>Yolcu Adı Soyadı *</label><input type="text" id="rName" required placeholder="Örn. Ayşe Yılmaz"></div>
+        <div class="field"><label>Telefon / WhatsApp *</label><input type="tel" id="rPhone" required placeholder="05XX XXX XX XX"></div>
+        <div class="field">
+          <label>Uyruk (U-ETDS)</label>
+          <select id="rNation">
+            <option value="TR">TR (Türkiye)</option>
+            <option value="GB">GB (Birleşik Krallık)</option>
+            <option value="DE">DE (Almanya)</option>
+            <option value="RU">RU (Rusya)</option>
+            <option value="NL">NL (Hollanda)</option>
+            <option value="US">US (ABD)</option>
+            <option value="OTHER">Diğer</option>
+          </select>
+        </div>
+        <div class="field"><label>TC Kimlik / Pasaport No (U-ETDS)</label><input type="text" id="rIdNo" placeholder="11 haneli TC veya Pasaport No"></div>
+        <div class="field">
+          <label>Cinsiyet (U-ETDS)</label>
+          <select id="rGender">
+            <option value="K">Kadın (K)</option>
+            <option value="E">Erkek (E)</option>
+          </select>
+        </div>
+        <div class="field"><label>Uçuş Kodu</label><input type="text" id="rFlight" placeholder="Örn. TK2560"></div>
+        <div class="field"><label>Alış / Bırakış Noktası</label><input type="text" id="rPickup" placeholder="Örn. Datça İskele / Otel"></div>
+        <div class="field"><label>Kişi Sayısı *</label><input type="number" id="rPax" min="1" max="15" value="1" required oninput="syncResPrice()"></div>
+        <div class="field"><label>Bagaj Sayısı</label><input type="number" id="rLuggage" min="0" max="30" value="1"></div>
+        <div class="field">
+          <label>Ödeme Yöntemi</label>
+          <select id="rPayMethod">
+            <option>Kredi Kartı / POS</option>
+            <option>Nakit (Araçta)</option>
+            <option>Havale / EFT</option>
+            <option>Acente / Cari</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tahsilatı Yapan Firma</label>
+          <select id="rCollector">
+            <option value="ONUR">Onur Transfer</option>
+            <option value="DATCA">Transfer Datça</option>
+            <option value="MAVI">Mavi Transfer</option>
+            <option value="POOL">Ortak Havuz POS</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Durum</label>
+          <select id="rStatus">
+            <option value="Kesin">Kesin</option>
+            <option value="Onay bekliyor">Onay bekliyor</option>
+          </select>
+        </div>
+        <div class="field"><label>Toplam Tutar (₺) *</label><input type="number" id="rAmount" min="0" required></div>
+        <div class="field full"><label>Not (Opsiyonel)</label><input type="text" id="rNote" placeholder="Çocuk koltuğu, özel not..."></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeModal('resModal')">Vazgeç</button>
+        <button type="button" class="btn soft" onclick="saveReservation(event, true)">Kaydet & WhatsApp Kopyala</button>
+        <button type="submit" class="btn primary">Rezervasyonu Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: REZERVASYON LİSTESİ -->
+<div class="modal-bg" id="resListModal">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h3>Rezervasyon Listesi</h3>
+      <div style="display:flex;gap:8px">
+        <button class="btn sm primary" onclick="closeModal('resListModal');openResModal()">+ Rezervasyon al</button>
+        <button class="btn sm" onclick="closeModal('resListModal')">✕</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="resListBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: YEDEK ATA -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Yedek Firma Ata</h3><button class="btn sm" onclick="closeModal('backupModal')">✕</button></div>
+    <form onsubmit="confirmBackup(event)">
+      <input type="hidden" id="bkTripId">
+      <p class="muted" id="bkSummary" style="margin-top:0"></p>
+      <div class="form-grid">
+        <div class="field full"><label>Devralacak Yedek Firma</label><select id="bkPartner" required></select></div>
+        <div class="field full">
+          <label class="check-row"><input type="checkbox" id="bkBlock" checked><span>Eşleşmiş gidiş–dönüş turunu blok olarak devret</span></label>
+        </div>
+      </div>
+      <p class="muted" id="bkFeeInfo"></p>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeModal('backupModal')">Vazgeç</button>
+        <button type="submit" class="btn primary">Yedek Devrini Onayla</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ROTASYON & HAVUZ AYARLARI -->
+<div class="modal-bg" id="settingsModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Rotasyon & Havuz Ayarları</h3><button class="btn sm" onclick="closeModal('settingsModal')">✕</button></div>
+    <form onsubmit="saveSettings(event)">
+      <div class="form-grid">
+        <div class="field"><label>Tek Yön Bilet Fiyatı (₺)</label><input type="number" id="sTicket" min="100" required></div>
+        <div class="field"><label>Sabit Yedek Hizmet Bedeli (₺)</label><input type="number" id="sBackup" min="0" required></div>
+        <div class="field"><label>Tur Operasyon Bedeli — 2 Katmanlı (₺)</label><input type="number" id="sTourCost" min="0" required></div>
+        <div class="field"><label>Ortak Operasyon Fonu (%)</label><input type="number" id="sCommonPct" min="0" max="30" step="0.5" required></div>
+        <div class="field"><label>DLM Max Bekleme Uyarısı (Saat)</label><input type="number" id="sMaxWait" min="1" max="12" step="0.5" required></div>
+        <div class="field"><label>Sabit Araç Kapasitesi (Koltuk)</label><input type="number" id="sCap" min="8" max="25" required></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn danger" style="margin-right:auto" onclick="resetAll()">Tüm Verileri Sıfırla</button>
+        <button type="button" class="btn" onclick="closeModal('settingsModal')">Vazgeç</button>
+        <button type="submit" class="btn primary">Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ARAÇ / ŞOFÖR HAVUZU -->
+<div class="modal-bg" id="fleetModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Araç / Şoför Havuzu</h3><button class="btn sm" onclick="closeModal('fleetModal')">✕</button></div>
+    <div class="table-wrap" id="fleetBody"></div>
+    <div class="modal-foot"><button class="btn primary" onclick="closeModal('fleetModal')">Kapat</button></div>
+  </div>
+</div>
+
+<!-- MODAL: ATAMA GEÇMİŞİ -->
+<div class="modal-bg" id="auditModal">
+  <div class="modal wide">
+    <div class="modal-head"><h3>Atama Geçmişi (Audit Log)</h3><button class="btn sm" onclick="closeModal('auditModal')">✕</button></div>
+    <div class="table-wrap" id="auditBody"></div>
+    <div class="modal-foot"><button class="btn primary" onclick="closeModal('auditModal')">Kapat</button></div>
+  </div>
+</div>
+
+<!-- MODAL: U-ETDS MODÜLÜ -->
+<div class="modal-bg" id="uetdsModal">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div>
+        <h3>U-ETDS Yolcu & Sefer Bildirim Modülü</h3>
+        <div class="muted">Ulaştırma Elektronik Takip ve Denetim Sistemi (D2 / Turizm Shuttle)</div>
+      </div>
+      <button class="btn sm" onclick="closeModal('uetdsModal')">✕</button>
+    </div>
+    <div class="field" style="margin-bottom:12px">
+      <label>Bildirim Yapılacak Sefer</label>
+      <select id="uTripSelect" onchange="renderUetdsDetail()"></select>
+    </div>
+    <div id="uetdsBody"></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('uetdsModal')">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PERSONEL GİRİŞİ -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3>Personel Girişi</h3>
+        <div class="muted">Kullanıcı adı ve PIN ile giriş yapın veya demo hesaplarından hızlı geçiş yapın</div>
+      </div>
+      <button class="btn sm" onclick="closeModal('loginModal')">✕</button>
+    </div>
+    <form onsubmit="submitLogin(event)" style="margin-bottom:14px">
+      <div class="form-grid">
+        <div class="field"><label>Kullanıcı Adı</label><input type="text" id="lUser" required placeholder="Örn. onur.admin"></div>
+        <div class="field"><label>PIN / Şifre</label><input type="password" id="lPin" required placeholder="Örn. 1234"></div>
+      </div>
+      <div class="modal-foot" style="margin-top:10px">
+        <button type="submit" class="btn primary full">Giriş Yap</button>
+      </div>
+    </form>
+    <div class="muted" style="font-weight:700;margin-bottom:8px">Hızlı Demo Hesap Geçişi (Sunum / Test için · Tüm PIN: 1234)</div>
+    <div id="quickLoginList" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+  </div>
+</div>
+
+<!-- MODAL: KULLANICI TANIMLARI & YETKİLENDİRME -->
+<div class="modal-bg" id="usersModal">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div>
+        <h3>Kullanıcı Tanımları & Yetkilendirme</h3>
+        <div class="muted" id="usersScopeNote">Her firma yalnızca kendi personelini tanımlar ve yetkilendirir.</div>
+      </div>
+      <button class="btn sm" onclick="closeModal('usersModal')">✕</button>
+    </div>
+
+    <div id="userCreateBox" style="background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:8px">+ Yeni Personel Tanımla</div>
+      <form id="userForm" onsubmit="saveUser(event)">
+        <div class="form-grid">
+          <div class="field"><label>Ad Soyad *</label><input type="text" id="uFullName" required placeholder="Örn. Emre Kaya"></div>
+          <div class="field"><label>Kullanıcı Adı *</label><input type="text" id="uUsername" required placeholder="Örn. onur.emre"></div>
+          <div class="field"><label>Giriş PIN / Şifre *</label><input type="text" id="uPin" required value="1234" placeholder="4+ hane"></div>
+          <div class="field">
+            <label>Firma *</label>
+            <select id="uFirm"></select>
+          </div>
+          <div class="field full">
+            <label>Rol Şablonu *</label>
+            <select id="uRole" onchange="applyRolePresetToForm()">
+              <option value="FIRM_ADMIN">Firma Yöneticisi (Kendi personelini yönetir)</option>
+              <option value="OPERASYON" selected>Operasyon Personeli (Rez. + U-ETDS + Araç atama)</option>
+              <option value="SOFOR">Şoför / Saha (Sadece kendi firma seferleri, finans gizli)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Yetkiler (İnce Ayar)</label>
+            <div class="chips" style="gap:8px">
+              <label class="check-row"><input type="checkbox" id="upTrip"><span>Sefer aç / düzenle</span></label>
+              <label class="check-row"><input type="checkbox" id="upRes" checked><span>Rezervasyon al / onayla</span></label>
+              <label class="check-row"><input type="checkbox" id="upBackup"><span>Yedek devri yap</span></label>
+              <label class="check-row"><input type="checkbox" id="upUetds" checked><span>U-ETDS bildir</span></label>
+              <label class="check-row"><input type="checkbox" id="upFinance"><span>Havuz & finansı gör</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot" style="margin-top:10px">
+          <button type="submit" class="btn primary sm">Personeli Kaydet</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-wrap" id="usersTableBody"></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('usersModal')">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PARTNERS = {
+  ONUR:  { id:'ONUR',  name:'Onur Transfer',  quota:4, share:4/16, color:'var(--onur)',  d2No:'MGL.U-NET.D2.48001' },
+  MAVI:  { id:'MAVI',  name:'Mavi Transfer',  quota:7, share:7/16, color:'var(--mavi)',  d2No:'MGL.U-NET.D2.48002' },
+  DATCA: { id:'DATCA', name:'Transfer Datça', quota:5, share:5/16, color:'var(--datca)', d2No:'MGL.U-NET.D2.48003' }
+};
+const PARTNER_ORDER = ['MAVI','DATCA','ONUR'];
+const STORE_KEY = 'ortak_shuttle_datca_dlm_v3';
+
+const ROLE_LABELS = {
+  POOL_ADMIN: 'Havuz Yöneticisi',
+  FIRM_ADMIN: 'Firma Yöneticisi',
+  OPERASYON:  'Operasyon',
+  SOFOR:      'Şoför'
+};
+
+const ROLE_PRESETS = {
+  POOL_ADMIN: { trip:true,  res:true,  backup:true,  uetds:true,  finance:true  },
+  FIRM_ADMIN: { trip:true,  res:true,  backup:true,  uetds:true,  finance:true  },
+  OPERASYON:  { trip:false, res:true,  backup:false, uetds:true,  finance:false },
+  SOFOR:      { trip:false, res:false, backup:false, uetds:false, finance:false }
+};
+
+const DEFAULT_USERS = [
+  { id:'U-1', name:'Dönüşümlü Havuz Yön.', username:'havuz.yonetici', pin:'1234', firm:'POOL',  role:'POOL_ADMIN', active:true, perms:{...ROLE_PRESETS.POOL_ADMIN} },
+  { id:'U-2', name:'Onur Yönetici',        username:'onur.admin',     pin:'1234', firm:'ONUR',  role:'FIRM_ADMIN', active:true, perms:{...ROLE_PRESETS.FIRM_ADMIN} },
+  { id:'U-3', name:'Mavi Yönetici',        username:'mavi.admin',     pin:'1234', firm:'MAVI',  role:'FIRM_ADMIN', active:true, perms:{...ROLE_PRESETS.FIRM_ADMIN} },
+  { id:'U-4', name:'Datça Yönetici',       username:'datca.admin',    pin:'1234', firm:'DATCA', role:'FIRM_ADMIN', active:true, perms:{...ROLE_PRESETS.FIRM_ADMIN} },
+  { id:'U-5', name:'Onur Operasyon',       username:'onur.op',        pin:'1234', firm:'ONUR',  role:'OPERASYON',  active:true, perms:{...ROLE_PRESETS.OPERASYON}  },
+  { id:'U-6', name:'Sim. Mavi Şoför 01',   username:'mavi.sofor',     pin:'1234', firm:'MAVI',  role:'SOFOR',      active:true, perms:{...ROLE_PRESETS.SOFOR}      }
+];
+
+const DEFAULT_FLEET = {
+  ONUR:  [{ plate:'DEMO ONUR 01', driver:'Sim. Onur Şoför 01', driverTc:'11111111110' }, { plate:'DEMO ONUR 02', driver:'Sim. Onur Şoför 02', driverTc:'11111111120' }],
+  DATCA: [{ plate:'DEMO DATCA 01', driver:'Sim. Datça Şoför 01', driverTc:'22222222210' }, { plate:'DEMO DATCA 02', driver:'Sim. Datça Şoför 02', driverTc:'22222222220' }],
+  MAVI:  [{ plate:'DEMO MAVI 01', driver:'Sim. Mavi Şoför 01', driverTc:'33333333310' }, { plate:'DEMO MAVI 02', driver:'Sim. Mavi Şoför 02', driverTc:'33333333320' }, { plate:'DEMO MAVI 03', driver:'Sim. Mavi Şoför 03', driverTc:'33333333330' }]
+};
+
+const TR_DAYS = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const TR_MONTHS = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+
+function defaultSettings(){
+  return { ticketPrice:1200, backupFee:3000, tourBaseCost:4500, commonFundPct:0, maxWaitHours:3, capacity:15, travelMins:135, distMode:'PURE' };
+}
+
+let state = loadState();
+ensureUsers();
+
+function ensureUsers(){
+  if (!state.users || !state.users.length) state.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+  if (!state.activeUserId || !state.users.some(u => u.id === state.activeUserId && u.active)) {
+    state.activeUserId = state.users[0].id;
+  }
+}
+
+function currentUser(){
+  ensureUsers();
+  return state.users.find(u => u.id === state.activeUserId) || state.users[0];
+}
+
+function can(perm){
+  const u = currentUser();
+  if (!u || !u.active) return false;
+  if (u.role === 'POOL_ADMIN') return true;
+  return !!(u.perms && u.perms[perm]);
+}
+
+function canManageFirmStaff(firmId){
+  const u = currentUser();
+  // Her personeli kendi firması belirler: sadece o firmanın Firma Yöneticisi kendi firmasını düzenler
+  return u && u.role === 'FIRM_ADMIN' && u.firm === firmId;
+}
+
+function firmLabel(firmId){
+  if (firmId === 'POOL') return 'Ortak Havuz';
+  return PARTNERS[firmId] ? PARTNERS[firmId].name : firmId;
+}
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e){}
+  return buildDemo16();
+}
+function saveState(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} }
+
+function fmtTL(n){
+  const sign = n < 0 ? '-' : '';
+  return sign + '₺' + Math.round(Math.abs(n)).toLocaleString('tr-TR');
+}
+function fmtDateTR(iso){
+  if (!iso) return '';
+  const d = new Date(iso + 'T12:00:00');
+  return `${d.getDate()} ${TR_MONTHS[d.getMonth()]} ${d.getFullYear()} ${TR_DAYS[d.getDay()]}`;
+}
+function toMins(hhmm){ const [h,m] = hhmm.split(':').map(Number); return h*60+m; }
+function fmtWait(mins){
+  if (mins == null || isNaN(mins)) return '';
+  if (mins < 0) return 'Önceki gün';
+  const h = Math.floor(mins/60), m = mins%60;
+  return h > 0 ? `${h}s ${m}dk` : `${m}dk`;
+}
+function nowStamp(){
+  const d = new Date();
+  return d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+}
+function addAudit(action, detail){
+  const u = (state && state.users) ? currentUser() : null;
+  const who = u ? `[${u.name} · ${firmLabel(u.firm)}] ` : '';
+  state.audit.unshift({ time:nowStamp(), action, detail: who + detail });
+  if (state.audit.length > 300) state.audit.pop();
+}
+
+// 16'lık Ağırlıklı Rotasyon (Her tek yön = 0,5 eşdeğer -> gidiş+dönüş = 1,0; parçalı yedekte de şaşmaz)
+function getPartnerEquivalents(tripsArr){
+  const list = tripsArr || state.trips;
+  const eq = { ONUR:0, DATCA:0, MAVI:0 };
+  list.forEach(t => { if (eq[t.actualPartner] != null) eq[t.actualPartner] += 0.5; });
+  return eq;
+}
+
+function pickNextRotationPartner(dir){
+  const eq = getPartnerEquivalents();
+  const total = eq.ONUR + eq.DATCA + eq.MAVI;
+  const sameDir = state.trips.filter(t => t.dir === dir).sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+  const lastPartner = sameDir.length ? sameDir[sameDir.length-1].actualPartner : null;
+  const lastIdx = { ONUR:-1, DATCA:-1, MAVI:-1 };
+  sameDir.forEach((t, idx) => { lastIdx[t.actualPartner] = idx; });
+
+  const step = dir === 'OUT' ? 1 : 0.5;
+  const cands = PARTNER_ORDER.map(id => ({
+    id,
+    deficit: PARTNERS[id].share * (total + step) - eq[id],
+    lastSeen: lastIdx[id]
+  })).sort((a,b) => Math.abs(b.deficit - a.deficit) > 1e-9 ? (b.deficit - a.deficit) : (a.lastSeen - b.lastSeen));
+
+  return (cands.find(c => c.id !== lastPartner) || cands[0]).id;
+}
+
+function findFIFOOutboundFor(date, inTime){
+  const inM = toMins(inTime);
+  const travel = state.settings.travelMins || 135;
+  return state.trips
+    .filter(t => t.dir === 'OUT' && !t.pairId && t.date === date)
+    .sort((a,b) => toMins(a.time) - toMins(b.time))
+    .find(o => toMins(o.time) + travel <= inM) || null;
+}
+
+function getWaitMins(inTrip){
+  if (!inTrip.pairId || inTrip.dir !== 'IN') return null;
+  const outTrip = state.trips.find(t => t.pairId === inTrip.pairId && t.dir === 'OUT');
+  if (!outTrip || outTrip.date !== inTrip.date) return null;
+  return toMins(inTrip.time) - (toMins(outTrip.time) + Number(state.settings.travelMins || 135));
+}
+
+function autoPairFIFO(){
+  let paired = 0;
+  state.trips
+    .filter(t => t.dir === 'IN' && !t.pairId)
+    .sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time))
+    .forEach(inT => {
+      const outT = findFIFOOutboundFor(inT.date, inT.time);
+      if (outT) {
+        const pid = 'TUR-' + Math.random().toString(36).slice(2,6).toUpperCase();
+        outT.pairId = pid; inT.pairId = pid;
+        inT.rotationPartner = outT.rotationPartner;
+        inT.actualPartner = outT.actualPartner;
+        inT.plate = outT.plate; inT.driver = outT.driver;
+        paired++;
+      }
+    });
+  if (paired) {
+    addAudit('Sıraya Kondu (FIFO)', `${paired} gidiş–dönüş çifti eşleştirildi.`);
+    saveState(); render();
+  } else {
+    alert('Tüm uygun gidiş–dönüş seferleri zaten eşleşmiş durumda.');
+  }
+}
+
+function buildDemo16(){
+  const settings = defaultSettings();
+  const seq = ['MAVI','ONUR','MAVI','DATCA','MAVI','ONUR','MAVI','DATCA'];
+  const tOut = ['05:30','08:30','11:00','13:30','06:00','09:00','11:30','14:00'];
+  const tIn  = ['12:45','15:45','15:00','17:30','10:30','13:30','15:30','18:00'];
+  const pOut = [10, 8, 9, 6, 7, 8, 6, 7];
+  const pIn  = [5, 10, 7, 6, 8, 6, 5, 4];
+  const cols = ['MAVI','ONUR','DATCA','MAVI','ONUR','DATCA','POOL','MAVI'];
+  const trips = [], reservations = [];
+  let ti = 1, ri = 1;
+  for (let i = 0; i < 8; i++) {
+    const p = seq[i];
+    const date = i < 4 ? '2026-12-28' : '2026-12-29';
+    const veh = DEFAULT_FLEET[p][i % DEFAULT_FLEET[p].length];
+    const pairId = 'TUR-' + String(i+1).padStart(2,'0');
+    const outId = 'SF-' + String(ti++).padStart(3,'0');
+    const inId  = 'SF-' + String(ti++).padStart(3,'0');
+    trips.push({ id:outId, pairId, date, time:tOut[i], dir:'OUT', rotationPartner:p, actualPartner:p, plate:veh.plate, driver:veh.driver, status:'Araç onaylandı', note:'Planlı shuttle', isBackup:false });
+    trips.push({ id:inId,  pairId, date, time:tIn[i],  dir:'IN',  rotationPartner:p, actualPartner:p, plate:veh.plate, driver:veh.driver, status:'Araç onaylandı', note:'FIFO dönüş', isBackup:false });
+    reservations.push({ id:'RZ-'+String(ri++).padStart(3,'0'), tripId:outId, name:`Yolcu Grubu ${i+1}G`, phone:'0532 000 00 0'+i, flight:'TK255'+i, pickup:'Datça Merkez', pax:pOut[i], luggage:pOut[i], amount:pOut[i]*settings.ticketPrice, payMethod:'Kredi Kartı / POS', collector:cols[i%cols.length], status:'Kesin', note:'' });
+    reservations.push({ id:'RZ-'+String(ri++).padStart(3,'0'), tripId:inId,  name:`Yolcu Grubu ${i+1}D`, phone:'0533 000 00 0'+i, flight:'PC228'+i, pickup:'DLM İç Hatlar', pax:pIn[i],  luggage:pIn[i],  amount:pIn[i]*settings.ticketPrice,  payMethod:'Nakit (Araçta)',    collector:cols[(i+2)%cols.length], status:'Kesin', note:'' });
+  }
+  return {
+    settings, fleet: JSON.parse(JSON.stringify(DEFAULT_FLEET)), trips, reservations,
+    audit: [{ time:nowStamp(), action:'Tahmini Simülasyon', detail:'16 sefer (8 gidiş–dönüş turu, 112 yolcu, ₺134.400) yüklendi.' }]
+  };
+}
+
+function loadDemo16(){
+  state = buildDemo16();
+  document.getElementById('fStart').value = '2026-12-28';
+  document.getElementById('fEnd').value = '2026-12-29';
+  saveState(); render();
+}
+
+function loadDemoMonth(){
+  const settings = state.settings || defaultSettings();
+  const seq = ['MAVI','ONUR','MAVI','DATCA','MAVI','ONUR','MAVI','DATCA','MAVI','DATCA','MAVI','ONUR','MAVI','DATCA','ONUR','DATCA'];
+  const trips = [], reservations = [];
+  let ti = 1, ri = 1;
+  for (let i = 0; i < 16; i++) {
+    const p = seq[i];
+    const day = String(1 + Math.floor(i/2)*2).padStart(2,'0');
+    const date = `2026-12-${day}`;
+    const veh = DEFAULT_FLEET[p][i % DEFAULT_FLEET[p].length];
+    const pairId = 'TUR-' + String(i+1).padStart(2,'0');
+    const outId = 'SF-' + String(ti++).padStart(3,'0');
+    const inId  = 'SF-' + String(ti++).padStart(3,'0');
+    trips.push({ id:outId, pairId, date, time: i%2===0?'06:30':'10:30', dir:'OUT', rotationPartner:p, actualPartner:p, plate:veh.plate, driver:veh.driver, status:'Tamamlandı', note:'Aylık simülasyon', isBackup:false });
+    trips.push({ id:inId,  pairId, date, time: i%2===0?'11:00':'15:00', dir:'IN',  rotationPartner:p, actualPartner:p, plate:veh.plate, driver:veh.driver, status:'Tamamlandı', note:'FIFO dönüş', isBackup:false });
+    const po = 6 + ((i*3)%8), pi = 5 + ((i*5)%9);
+    reservations.push({ id:'RZ-'+String(ri++).padStart(3,'0'), tripId:outId, name:`Aylık Grup ${i+1}G`, phone:'0532 100 00 00', flight:'TK2560', pickup:'Datça Merkez', pax:po, luggage:po, amount:po*settings.ticketPrice, payMethod:'Kredi Kartı / POS', collector:PARTNER_ORDER[i%3], status:'Kesin', note:'' });
+    reservations.push({ id:'RZ-'+String(ri++).padStart(3,'0'), tripId:inId,  name:`Aylık Grup ${i+1}D`, phone:'0533 200 00 00', flight:'PC2282', pickup:'DLM İç Hatlar', pax:pi, luggage:pi, amount:pi*settings.ticketPrice, payMethod:'Nakit (Araçta)', collector:PARTNER_ORDER[(i+1)%3], status:'Kesin', note:'' });
+  }
+  state = {
+    settings, fleet: JSON.parse(JSON.stringify(DEFAULT_FLEET)), trips, reservations,
+    audit: [{ time:nowStamp(), action:'1 Aylık Simülasyon', detail:'16 tam gidiş–dönüş turu (Mavi 7, Transfer Datça 5, Onur 4) yüklendi.' }]
+  };
+  document.getElementById('fStart').value = '2026-12-01';
+  document.getElementById('fEnd').value = '2026-12-31';
+  saveState(); render();
+}
+
+function resetAll(){
+  if (!confirm('Tüm sefer ve rezervasyon verileri sıfırlansın mı?')) return;
+  state = { settings:defaultSettings(), fleet:JSON.parse(JSON.stringify(DEFAULT_FLEET)), trips:[], reservations:[], audit:[{ time:nowStamp(), action:'Sıfırlandı', detail:'Yeni dönem başlatıldı.' }] };
+  closeModal('settingsModal');
+  saveState(); render();
+}
+
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ortak-shuttle-yedek-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function setPeriod(p, el){
+  document.querySelectorAll('#periodSeg button').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const start = document.getElementById('fStart').value || '2026-12-28';
+  const d = new Date(start + 'T12:00:00');
+  if (p === 'day') d.setDate(d.getDate() + 1);
+  if (p === 'week') d.setDate(d.getDate() + 6);
+  if (p === 'month') d.setDate(d.getDate() + 29);
+  if (p === 'year') d.setDate(d.getDate() + 364);
+  document.getElementById('fEnd').value = d.toISOString().slice(0,10);
+  render();
+}
+
+function tripStats(tripId){
+  const list = state.reservations.filter(r => r.tripId === tripId);
+  const confirmed = list.filter(r => r.status !== 'Onay bekliyor').reduce((s,r)=>s+Number(r.pax||0),0);
+  const pending   = list.filter(r => r.status === 'Onay bekliyor').reduce((s,r)=>s+Number(r.pax||0),0);
+  const pax = confirmed + pending;
+  const rev = list.reduce((s,r)=>s+Number(r.amount||0),0);
+  const cap = Number(state.settings.capacity || 15);
+  return { count:list.length, confirmed, pending, pax, rev, cap, empty:Math.max(0, cap - pax), occ: cap ? (pax/cap)*100 : 0 };
+}
+
+function getFilteredTrips(){
+  const u = currentUser();
+  const sDate = document.getElementById('fStart').value;
+  const eDate = document.getElementById('fEnd').value;
+  const dir = document.getElementById('fDir').value;
+  const st = document.getElementById('fStatus').value;
+  const part = document.getElementById('fPartner').value;
+  const q = (document.getElementById('fSearch').value || '').toLowerCase();
+
+  return state.trips.filter(t => {
+    if (u.role === 'SOFOR' && t.actualPartner !== u.firm) return false;
+    if (sDate && t.date < sDate) return false;
+    if (eDate && t.date > eDate) return false;
+    if (dir !== 'ALL' && t.dir !== dir) return false;
+    if (st !== 'ALL' && t.status !== st) return false;
+    if (part !== 'ALL' && t.actualPartner !== part && t.rotationPartner !== part) return false;
+    if (q) {
+      const rTxt = state.reservations.filter(r => r.tripId === t.id).map(r => `${r.name} ${r.phone} ${r.flight} ${r.pickup}`).join(' ');
+      const hay = `${t.id} ${t.plate} ${t.driver} ${t.note} ${PARTNERS[t.actualPartner].name} ${rTxt}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+}
+
+function computeFinancials(tripsArr){
+  const s = state.settings;
+  const tripIds = new Set(tripsArr.map(t => t.id));
+  const resArr = state.reservations.filter(r => tripIds.has(r.tripId));
+  const gross = resArr.reduce((a,r) => a + Number(r.amount||0), 0);
+  const commonFund = gross * (Number(s.commonFundPct||0) / 100);
+  const afterCommon = Math.max(0, gross - commonFund);
+  const actualEq = getPartnerEquivalents(tripsArr);
+
+  const basePay = { ONUR:0, DATCA:0, MAVI:0 };
+  let totalBasePay = 0;
+  if (s.distMode === 'TWO_TIER') {
+    const raw = (actualEq.ONUR + actualEq.DATCA + actualEq.MAVI) * Number(s.tourBaseCost||0);
+    const scale = raw > afterCommon && raw > 0 ? afterCommon / raw : 1;
+    PARTNER_ORDER.forEach(id => {
+      basePay[id] = actualEq[id] * Number(s.tourBaseCost||0) * scale;
+      totalBasePay += basePay[id];
+    });
+  }
+  const netPool = Math.max(0, afterCommon - totalBasePay);
+
+  const backupAdj = { ONUR:0, DATCA:0, MAVI:0 };
+  tripsArr.forEach(t => {
+    if (t.isBackup && t.rotationPartner !== t.actualPartner) {
+      const fee = s.distMode === 'TWO_TIER' ? Math.round(Number(s.backupFee||0) * 0.25) : Number(s.backupFee||0);
+      backupAdj[t.rotationPartner] -= fee;
+      backupAdj[t.actualPartner] += fee;
+    }
+  });
+
+  const collected = { ONUR:0, DATCA:0, MAVI:0, POOL:0 };
+  resArr.forEach(r => { collected[r.collector || 'POOL'] = (collected[r.collector || 'POOL'] || 0) + Number(r.amount||0); });
+
+  const partners = {};
+  PARTNER_ORDER.forEach(id => {
+    const poolShare = netPool * PARTNERS[id].share;
+    const entitled = basePay[id] + poolShare + backupAdj[id];
+    partners[id] = { basePay:basePay[id], poolShare, backupAdj:backupAdj[id], entitled, collected:collected[id], netTransfer: entitled - collected[id], eq:actualEq[id] };
+  });
+  return { gross, commonFund, totalBasePay, netPool, collectedPool: collected.POOL, partners, resCount: resArr.length };
+}
+
+function render(){
+  const u = currentUser();
+  const pill = document.getElementById('activeUserPill');
+  if (pill) pill.textContent = `👤 ${u.name} · ${firmLabel(u.firm)} (${ROLE_LABELS[u.role]||u.role})`;
+  const showFin = can('finance');
+  const showTrip = can('trip');
+  const showRes = can('res');
+  if (document.getElementById('poolCard')) document.getElementById('poolCard').style.display = showFin ? '' : 'none';
+  if (document.getElementById('revKpi')) document.getElementById('revKpi').style.display = showFin ? '' : 'none';
+  if (document.getElementById('btnAddTrip')) document.getElementById('btnAddTrip').style.display = showTrip ? '' : 'none';
+  if (document.getElementById('btnAddBulk')) document.getElementById('btnAddBulk').style.display = showTrip ? '' : 'none';
+  if (document.getElementById('btnAddRes')) document.getElementById('btnAddRes').style.display = showRes ? '' : 'none';
+  if (document.getElementById('btnRotSettings')) document.getElementById('btnRotSettings').style.display = (u.role === 'POOL_ADMIN' || u.role === 'FIRM_ADMIN') ? '' : 'none';
+
+  const s = state.settings;
+  document.getElementById('mPure').classList.toggle('active', s.distMode === 'PURE');
+  document.getElementById('mTwo').classList.toggle('active', s.distMode === 'TWO_TIER');
+
+  const filtered = getFilteredTrips();
+  const fIds = new Set(filtered.map(t => t.id));
+  const fRes = state.reservations.filter(r => fIds.has(r.tripId));
+  const totalPax = fRes.reduce((a,r)=>a+Number(r.pax||0),0);
+  const totalRev = fRes.reduce((a,r)=>a+Number(r.amount||0),0);
+  const totalCap = filtered.length * Number(s.capacity||15);
+
+  document.getElementById('kTrips').textContent = filtered.length;
+  document.getElementById('kResPax').textContent = `${fRes.length} / ${totalPax}`;
+  document.getElementById('kRev').textContent = fmtTL(totalRev);
+  document.getElementById('kEmpty').textContent = Math.max(0, totalCap - totalPax);
+
+  // Yapılacaklar
+  const todos = [];
+  fRes.filter(r => r.status === 'Onay bekliyor').forEach(r => todos.push(`<b>${r.id}</b> (${r.name}, ${r.pax} kişi) onay bekliyor <button class="btn sm soft" style="margin-left:6px" onclick="approveReservation('${r.id}')">Onayla</button>`));
+  filtered.forEach(t => {
+    const st = tripStats(t.id);
+    if (st.occ >= 85) todos.push(`<b>${t.id}</b> (${t.time}) %${Math.round(st.occ)} dolu — ek sefer önerisi <button class="btn sm warn" style="margin-left:6px" onclick="openExtraTrip('${t.id}')">+ Ek sefer</button>`);
+    const w = getWaitMins(t);
+    if (w != null && w > s.maxWaitHours * 60) todos.push(`<b>${t.id}</b> (${t.time} ${PARTNERS[t.actualPartner].name}) DLM bekleme <b>${fmtWait(w)}</b> (limit ${s.maxWaitHours}s)`);
+    if (t.uetdsRef && t.uetdsDirty) todos.push(`<b>${t.id}</b> (${t.time}) araç/yolcu değişti — <b>U-ETDS güncellemesi gerekli</b> <button class="btn sm soft" style="margin-left:6px" onclick="openUetdsModal('${t.id}')">U-ETDS Aç</button>`);
+  });
+  document.getElementById('todoTitle').textContent = `Yapılacaklar (${todos.length})`;
+  document.getElementById('todoSub').textContent = todos.length ? `${todos.length} dikkat gerektiren kayıt` : 'İşlem bekleyen yok';
+  document.getElementById('todoSub').style.color = todos.length ? '#b45309' : 'var(--red)';
+  document.getElementById('todoBox').innerHTML = todos.length
+    ? `<ul style="margin:0;padding-left:18px;font-size:13px">${todos.map(x=>`<li style="margin:6px 0">${x}</li>`).join('')}</ul>`
+    : '<div class="empty">Şu an bekleyen işlem yok.</div>';
+
+  // Sezon özeti
+  const allFin = computeFinancials(state.trips);
+  const allEq = getPartnerEquivalents(state.trips);
+  document.getElementById('seasonBox').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;font-size:13px">
+      <div><span class="muted">Tüm Kayıtlı Sefer</span><br><b>${state.trips.length} sefer</b></div>
+      <div><span class="muted">Toplam Eşdeğer Tur</span><br><b>${(allEq.ONUR+allEq.DATCA+allEq.MAVI).toFixed(1)} tur</b></div>
+      <div><span class="muted">Toplam Brüt Ciro</span><br><b>${fmtTL(allFin.gross)}</b></div>
+      <div><span class="muted">Sabit Kapasite / Bilet</span><br><b>${s.capacity} koltuk · ${fmtTL(s.ticketPrice)}</b></div>
+    </div>`;
+
+  // Gidiş & Geliş Kartları
+  const outs = filtered.filter(t => t.dir === 'OUT');
+  const ins  = filtered.filter(t => t.dir === 'IN');
+  document.getElementById('outSection').style.display = (document.getElementById('fDir').value === 'IN') ? 'none' : '';
+  document.getElementById('inSection').style.display  = (document.getElementById('fDir').value === 'OUT') ? 'none' : '';
+  document.getElementById('outHeadDate').textContent = outs.length ? fmtDateTR(outs[0].date) : '';
+  document.getElementById('inHeadDate').textContent  = ins.length  ? fmtDateTR(ins[0].date)  : '';
+
+  document.getElementById('outList').innerHTML = outs.length ? outs.map(tripCardHTML).join('') : '<div class="empty">Seçili filtrede Datça çıkışlı sefer yok.</div>';
+  document.getElementById('inList').innerHTML  = ins.length  ? ins.map(tripCardHTML).join('')  : '<div class="empty">Seçili filtrede Datça gelişli sefer yok.</div>';
+
+  // Havuz & Mahsuplaşma
+  const fin = computeFinancials(filtered);
+  document.getElementById('poolShares').innerHTML = ['ONUR','MAVI','DATCA'].map(id => {
+    const p = PARTNERS[id], d = fin.partners[id];
+    const pctStr = (p.share * 100).toFixed(2).replace('.00','').replace('.',',');
+    return `
+    <div class="share-line">
+      <div class="share-name"><b>${p.name}</b><small>${p.quota} / 16 pay · ${pctStr}%</small></div>
+      <div class="bar"><i style="width:${p.share*100}%;background:${p.color}"></i></div>
+      <div class="share-val">${fmtTL(d.entitled)}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('poolGross').textContent = fmtTL(fin.gross);
+
+  document.getElementById('backupLedger').innerHTML = ['ONUR','MAVI','DATCA'].map(id => {
+    const p = PARTNERS[id], adj = fin.partners[id].backupAdj;
+    const cls = adj > 0 ? 'pos' : adj < 0 ? 'neg' : '';
+    return `
+    <div class="adj-row">
+      <div><b>${p.name}</b><div class="muted">Yedek hizmet alacağı – borcu</div></div>
+      <div class="${cls}">${adj >= 0 ? '+' : ''}${fmtTL(adj)}</div>
+    </div>`;
+  }).join('');
+
+  // Net EFT özeti
+  const payers = [], receivers = [];
+  if (fin.collectedPool > 0) payers.push({ name:'Ortak Havuz POS', amt: fin.collectedPool });
+  ['ONUR','MAVI','DATCA'].forEach(id => {
+    const nt = Math.round(fin.partners[id].netTransfer);
+    if (nt < -1) payers.push({ name:PARTNERS[id].name, amt:-nt });
+    if (nt > 1)  receivers.push({ name:PARTNERS[id].name, amt:nt });
+  });
+  const tLines = [];
+  let i = 0, j = 0;
+  while (i < payers.length && j < receivers.length) {
+    const x = Math.min(payers[i].amt, receivers[j].amt);
+    if (x > 1) tLines.push(`<li><b>${payers[i].name}</b> → <b>${receivers[j].name}</b>: <b>${fmtTL(x)}</b></li>`);
+    payers[i].amt -= x; receivers[j].amt -= x;
+    if (payers[i].amt <= 1) i++;
+    if (receivers[j].amt <= 1) j++;
+  }
+  document.getElementById('eftSummary').innerHTML = tLines.length
+    ? `<div class="transfer-box"><b>Net Transfer Talimatı:</b><ul>${tLines.join('')}</ul></div>`
+    : '<div class="muted" style="margin-top:6px">Tahsilat ve hak edişler şu an dengede.</div>';
+
+  document.getElementById('eftDetailBox').innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>FİRMA</th><th>HAK EDİŞ</th><th>TAHSİL ETTİĞİ</th><th>NET EFT</th></tr></thead>
+    <tbody>${['ONUR','MAVI','DATCA'].map(id => {
+      const d = fin.partners[id];
+      return `<tr><td><b>${PARTNERS[id].name}</b></td><td>${fmtTL(d.entitled)}</td><td>${fmtTL(d.collected)}</td><td class="${d.netTransfer>=0?'pos':'neg'}">${d.netTransfer>=0?'+':''}${fmtTL(d.netTransfer)}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+
+  // Araç Sırası (FIFO)
+  const totalEq = allEq.ONUR + allEq.DATCA + allEq.MAVI;
+  const startIso = state.trips.length ? [...state.trips].sort((a,b)=>a.date.localeCompare(b.date))[0].date : '2026-12-28';
+  const uniqDays = new Set(state.trips.map(t => t.date)).size;
+  document.getElementById('planMeta').textContent = `Planlama dönemi: ${startIso} → devam ediyor · ${state.trips.length}/160 sefer · ${uniqDays}/15 gün · pay sırası dönem kapanınca sıfırlanmaz.`;
+
+  const maxBar = Math.max(7, allEq.ONUR, allEq.DATCA, allEq.MAVI, 1);
+  document.getElementById('rotationBars').innerHTML = ['ONUR','MAVI','DATCA'].map(id => {
+    const p = PARTNERS[id];
+    const v = allEq[id];
+    return `
+    <div class="share-line">
+      <div class="share-name"><b>${p.name}</b><small>rotasyon eşdeğeri / dönem hedefi ${p.quota}</small></div>
+      <div class="bar"><i style="width:${Math.min(100,(v/maxBar)*100)}%;background:${p.color}"></i></div>
+      <div class="share-val">${Number.isInteger(v)?v:v.toFixed(1)}</div>
+    </div>`;
+  }).join('');
+
+  const unpaired = state.trips.filter(t => !t.pairId).length;
+  document.getElementById('unassignedHint').textContent = `Dönem sürüyor. ${unpaired} eşleşmemiş tek yön sefer.`;
+
+  // FIFO tur tablosu (Sıra takası)
+  const seen = new Set(), fRows = [];
+  [...state.trips].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(t => {
+    if (t.pairId) {
+      if (seen.has(t.pairId)) return;
+      seen.add(t.pairId);
+      const o = state.trips.find(x => x.pairId === t.pairId && x.dir === 'OUT');
+      const n = state.trips.find(x => x.pairId === t.pairId && x.dir === 'IN');
+      const w = n ? getWaitMins(n) : null;
+      const over = w != null && w > s.maxWaitHours * 60;
+      fRows.push(`<tr>
+        <td><b>${t.pairId}</b><br><span class="muted">${(o||n).date}</span></td>
+        <td>${PARTNERS[(o||n).actualPartner].name}<br><span class="muted">${(o||n).plate}</span></td>
+        <td>${o ? o.time : '—'}</td>
+        <td>${n ? n.time : '—'}</td>
+        <td>${w != null ? `<span class="pill ${over?'warn':''}">${fmtWait(w)}</span>` : '—'}</td>
+        <td>${n ? `<button class="btn sm" onclick="swapReturn('${n.id}')">Takas</button>` : '—'}</td>
+      </tr>`);
+    }
+  });
+  document.getElementById('fifoTableBox').innerHTML = fRows.length
+    ? `<div class="table-wrap"><table><thead><tr><th>TUR</th><th>FİRMA / ARAÇ</th><th>GİDİŞ</th><th>DÖNÜŞ</th><th>BEKLEME</th><th></th></tr></thead><tbody>${fRows.join('')}</tbody></table></div>`
+    : '<div class="empty">Henüz eşleşmiş gidiş–dönüş turu yok.</div>';
+}
+
+function tripCardHTML(t){
+  const st = tripStats(t.id);
+  const pRot = PARTNERS[t.rotationPartner];
+  const pAct = PARTNERS[t.actualPartner];
+  const fleet = state.fleet[t.actualPartner] || [];
+  const wait = getWaitMins(t);
+  const overWait = wait != null && wait > state.settings.maxWaitHours * 60;
+  const highOcc = st.occ >= 85;
+
+  const uInfo = getUetdsStatus(t);
+  return `
+  <div class="trip-card ${t.isBackup?'is-backup':''}">
+    <div class="tc-top">
+      <div>
+        <div class="tc-date">${fmtDateTR(t.date)}</div>
+        <div class="tc-time">${t.time}</div>
+        <div class="tc-route">${t.dir==='OUT' ? 'DATÇA<br>DALAMAN HAVALİMANI (DLM)' : 'DALAMAN HAVALİMANI (DLM)<br>DATÇA'}</div>
+      </div>
+      <button class="btn sm" onclick="openTripModal('${t.id}')">Düzenle</button>
+    </div>
+
+    <div class="pills">
+      <span class="pill">Sıra: ${pRot.name}</span>
+      <span class="pill ${uInfo.cls}" style="cursor:pointer" onclick="openUetdsModal('${t.id}')">${uInfo.label}</span>
+      ${t.isBackup ? `<span class="pill warn">Yedek: ${pAct.name}</span>` : ''}
+      ${wait != null ? `<span class="pill ${overWait?'warn':'gray'}">DLM Bekleme: ${fmtWait(wait)}${overWait?' ⚠️':''}</span>` : ''}
+      ${highOcc ? `<span class="pill red">%${Math.round(st.occ)} dolu · Ek sefer</span>` : ''}
+    </div>
+
+    <div class="tc-selects">
+      <select onchange="updateTrip('${t.id}','status',this.value)">
+        ${['Planlandı','Araç onaylandı','Yolda','Tamamlandı'].map(s => `<option ${s===t.status?'selected':''}>${s}</option>`).join('')}
+      </select>
+      <select onchange="updateTrip('${t.id}','driver',this.value)">
+        ${fleet.map(f => `<option value="${f.driver}" ${f.driver===t.driver?'selected':''}>${f.driver}</option>`).join('')}
+      </select>
+      <select onchange="updateTrip('${t.id}','plate',this.value)">
+        ${fleet.map(f => `<option value="${f.plate}" ${f.plate===t.plate?'selected':''}>${f.plate}</option>`).join('')}
+      </select>
+      <select class="locked" disabled><option>${pAct.name}</option></select>
+    </div>
+
+    <div class="seat-row">
+      <div class="seat-cell"><small>Kesin</small><b>${st.confirmed}</b></div>
+      <div class="seat-cell"><small>Onay bekliyor</small><b>${st.pending}</b></div>
+      <div class="seat-cell"><small>Boş yer</small><b>${st.empty}</b></div>
+    </div>
+
+    <div class="tc-meta">Satışta · ${st.count} rezervasyon · ${fmtTL(st.rev)}</div>
+
+    <div class="tc-btns">
+      <button class="btn sm" onclick="openBackupModal('${t.id}')">Yedek ata</button>
+      <button class="btn sm soft" onclick="openUetdsModal('${t.id}')">U-ETDS</button>
+      ${highOcc ? `<button class="btn sm warn" onclick="openExtraTrip('${t.id}')">+ Ek sefer</button>` : ''}
+    </div>
+
+    <select class="btn primary full" style="background:var(--brand);color:#fff;border-color:var(--brand);text-align:center;font-weight:700" onchange="handleTripAction('${t.id}', this)">
+      <option value="">İşlem seç ▾</option>
+      <option value="RES">+ Bu sefere rezervasyon al</option>
+      <option value="UETDS">U-ETDS bildirimi / kimlik kontrolü</option>
+      <option value="LIST">Bu seferin yolcularını gör (${st.count})</option>
+      <option value="BACKUP">Yedek firma devri yap</option>
+      ${t.dir==='IN' ? '<option value="SWAP">Dönüş sırasını takas et (FIFO)</option>' : ''}
+      <option value="EXTRA">Aynı saate ek sefer aç</option>
+    </select>
+  </div>`;
+}
+
+function handleTripAction(id, sel){
+  const v = sel.value;
+  sel.value = '';
+  if (v === 'RES') openResModal(id);
+  else if (v === 'UETDS') openUetdsModal(id);
+  else if (v === 'LIST') openResListModal(id);
+  else if (v === 'BACKUP') openBackupModal(id);
+  else if (v === 'SWAP') swapReturn(id);
+  else if (v === 'EXTRA') openExtraTrip(id);
+}
+
+function updateTrip(id, field, val){
+  const t = state.trips.find(x => x.id === id);
+  if (!t) return;
+  t[field] = val;
+  if (field === 'plate') {
+    const f = (state.fleet[t.actualPartner]||[]).find(x => x.plate === val);
+    if (f) t.driver = f.driver;
+    if (t.uetdsRef) t.uetdsDirty = true;
+  }
+  if (field === 'driver') {
+    const f = (state.fleet[t.actualPartner]||[]).find(x => x.driver === val);
+    if (f) t.plate = f.plate;
+    if (t.uetdsRef) t.uetdsDirty = true;
+  }
+  saveState(); render();
+}
+
+function setDistMode(m){
+  state.settings.distMode = m;
+  addAudit('Havuz Modu', m==='TWO_TIER' ? '2 katmanlı (Curitiba) seçildi.' : 'Saf oranlı (4/5/7) seçildi.');
+  saveState(); render();
+}
+
+function swapReturn(inId){
+  const a = state.trips.find(t => t.id === inId);
+  if (!a) return;
+  const others = state.trips.filter(t => t.dir === 'IN' && t.date === a.date && t.id !== a.id);
+  if (!others.length) return alert('Aynı gün takas edilebilecek başka dönüş seferi yok.');
+  const txt = others.map((o,i) => `${i+1}) ${o.time} — ${PARTNERS[o.actualPartner].name} (${o.plate})`).join('\n');
+  const p = prompt(`${a.time} (${PARTNERS[a.actualPartner].name}) dönüşünü hangisiyle takas edelim?\n${txt}`, '1');
+  const b = others[Number(p)-1];
+  if (!b) return;
+  ['pairId','rotationPartner','actualPartner','plate','driver'].forEach(k => { const tmp=a[k]; a[k]=b[k]; b[k]=tmp; });
+  addAudit('FIFO Sıra Takası', `${a.id} (${a.time}) ↔ ${b.id} (${b.time}) araçları takas edildi.`);
+  saveState(); render();
+}
+
+// Sefer Aç / Düzenle
+function openTripModal(editId){
+  document.getElementById('tripForm').reset();
+  document.getElementById('tEditId').value = editId || '';
+  document.getElementById('btnDelTrip').style.display = editId ? '' : 'none';
+  if (editId) {
+    const t = state.trips.find(x => x.id === editId);
+    if (!t) return;
+    document.getElementById('tripModalTitle').textContent = `Sefer Düzenle (${t.id})`;
+    document.getElementById('tDate').value = t.date;
+    document.getElementById('tTime').value = t.time;
+    document.getElementById('tDir').value = t.dir;
+    document.getElementById('tPartner').value = t.actualPartner;
+    document.getElementById('tNote').value = t.note || '';
+  } else {
+    document.getElementById('tripModalTitle').textContent = 'Yeni Sefer Aç';
+    document.getElementById('tDate').value = document.getElementById('fStart').value || '2026-12-28';
+    document.getElementById('tTime').value = '10:00';
+    document.getElementById('tPartner').value = 'AUTO';
+  }
+  updateSuggestedPartner();
+  document.getElementById('tripModal').classList.add('open');
+}
+
+function openExtraTrip(srcId){
+  const s = state.trips.find(t => t.id === srcId);
+  if (!s) return;
+  openTripModal();
+  document.getElementById('tDate').value = s.date;
+  document.getElementById('tTime').value = s.time;
+  document.getElementById('tDir').value = s.dir;
+  document.getElementById('tNote').value = `Ek sefer (${s.id})`;
+  updateSuggestedPartner();
+}
+
+function updateSuggestedPartner(){
+  const dir = document.getElementById('tDir').value;
+  const date = document.getElementById('tDate').value || '2026-12-28';
+  const time = document.getElementById('tTime').value || '12:00';
+  if (dir === 'IN') {
+    const f = findFIFOOutboundFor(date, time);
+    if (f) {
+      document.getElementById('tSuggestion').textContent = `FIFO önerisi: ${f.time} çıkışlı ${PARTNERS[f.actualPartner].name} (${f.plate}) ilk dönen araç.`;
+      return;
+    }
+  }
+  const np = pickNextRotationPartner(dir);
+  document.getElementById('tSuggestion').textContent = `16'lık rotasyon önerisi: ${PARTNERS[np].name}.`;
+}
+
+function saveTrip(e){
+  e.preventDefault();
+  const editId = document.getElementById('tEditId').value;
+  const date = document.getElementById('tDate').value;
+  const time = document.getElementById('tTime').value;
+  const dir  = document.getElementById('tDir').value;
+  const pick = document.getElementById('tPartner').value;
+  const note = document.getElementById('tNote').value.trim();
+
+  if (editId) {
+    const t = state.trips.find(x => x.id === editId);
+    if (t) {
+      t.date = date; t.time = time; t.dir = dir; t.note = note;
+      if (pick !== 'AUTO' && pick !== t.actualPartner) {
+        t.actualPartner = pick;
+        const v = (state.fleet[pick]||[{plate:'48 XX 01',driver:'Şoför'}])[0];
+        t.plate = v.plate; t.driver = v.driver;
+        t.isBackup = (t.actualPartner !== t.rotationPartner);
+      }
+      addAudit('Sefer Güncellendi', `${t.id} (${date} ${time}) düzenlendi.`);
+    }
+  } else {
+    let partner = pick, pairId = null, plate = '', driver = '';
+    if (pick === 'AUTO' && dir === 'IN') {
+      const f = findFIFOOutboundFor(date, time);
+      if (f) {
+        pairId = 'TUR-' + Math.random().toString(36).slice(2,6).toUpperCase();
+        f.pairId = pairId; partner = f.actualPartner; plate = f.plate; driver = f.driver;
+      }
+    }
+    if (partner === 'AUTO') partner = pickNextRotationPartner(dir);
+    if (!plate) {
+      const v = (state.fleet[partner]||[{plate:'48 XX 01',driver:'Şoför'}])[0];
+      plate = v.plate; driver = v.driver;
+    }
+    const id = 'SF-' + String(state.trips.length + 1).padStart(3,'0');
+    state.trips.push({ id, pairId, date, time, dir, rotationPartner:partner, actualPartner:partner, plate, driver, status:'Araç onaylandı', note: note||'Planlı shuttle', isBackup:false });
+    addAudit('Sefer Açıldı', `${id} (${date} ${time} ${dir==='OUT'?'Datça→DLM':'DLM→Datça'}) → ${PARTNERS[partner].name}`);
+  }
+  closeModal('tripModal'); saveState(); render();
+}
+
+function deleteEditingTrip(){
+  const id = document.getElementById('tEditId').value;
+  if (!id || !confirm('Bu sefer ve bağlı rezervasyonları silinsin mi?')) return;
+  state.trips = state.trips.filter(t => t.id !== id);
+  state.reservations = state.reservations.filter(r => r.tripId !== id);
+  addAudit('Sefer Silindi', `${id} kaldırıldı.`);
+  closeModal('tripModal'); saveState(); render();
+}
+
+// Toplu Sefer Aç
+function openBulkModal(){
+  document.getElementById('bStart').value = document.getElementById('fEnd').value || '2026-12-30';
+  setBulkRange(7);
+  document.getElementById('bulkModal').classList.add('open');
+}
+function setBulkRange(days){
+  const s = document.getElementById('bStart').value || '2026-12-30';
+  const d = new Date(s + 'T12:00:00');
+  d.setDate(d.getDate() + days - 1);
+  document.getElementById('bEnd').value = d.toISOString().slice(0,10);
+  updateBulkPreview();
+}
+function toggleChip(el){ el.classList.toggle('active'); updateBulkPreview(); }
+function parseTimes(str){
+  return (str||'').split(/[,;\n\s]+/).map(x=>x.trim()).filter(x=>/^([01]?\d|2[0-3]):[0-5]\d$/.test(x)).map(x=>x.length===4?'0'+x:x).sort();
+}
+function getBulkDates(){
+  const s = document.getElementById('bStart').value, e = document.getElementById('bEnd').value;
+  if (!s || !e || s > e) return [];
+  const days = new Set(Array.from(document.querySelectorAll('#bulkDays .chip.active')).map(c=>Number(c.dataset.day)));
+  const out = [], cur = new Date(s+'T12:00:00'), end = new Date(e+'T12:00:00');
+  let g = 0;
+  while (cur <= end && g++ < 180) {
+    if (days.has(cur.getDay())) out.push(cur.toISOString().slice(0,10));
+    cur.setDate(cur.getDate() + 1);
+  }
+  return out;
+}
+function updateBulkPreview(){
+  const dates = getBulkDates(), outs = parseTimes(document.getElementById('bOutTimes').value), ins = parseTimes(document.getElementById('bInTimes').value);
+  const el = document.getElementById('bulkPreview');
+  if (!dates.length) { el.textContent = 'Geçerli tarih aralığı ve en az 1 gün seçin.'; return; }
+  if (!outs.length && !ins.length) { el.textContent = 'En az bir gidiş veya dönüş saati girin.'; return; }
+  el.innerHTML = `<b>Önizleme:</b> ${dates.length} gün × (${outs.length} gidiş + ${ins.length} dönüş) = <b>${dates.length*(outs.length+ins.length)} sefer</b> açılacak.`;
+}
+function saveBulkTrips(e){
+  e.preventDefault();
+  const dates = getBulkDates(), outs = parseTimes(document.getElementById('bOutTimes').value), ins = parseTimes(document.getElementById('bInTimes').value);
+  const autoFIFO = document.getElementById('bAutoFIFO').checked, skipDup = document.getElementById('bSkipDup').checked;
+  if (!dates.length || (!outs.length && !ins.length)) return alert('Geçerli tarih ve saat girin.');
+
+  let created = 0, skipped = 0, paired = 0, nextNum = state.trips.length + 1;
+  const exists = new Set(state.trips.map(t => `${t.date}|${t.time}|${t.dir}`));
+  const useCnt = { ONUR:0, DATCA:0, MAVI:0 };
+  const pickVeh = p => { const l = state.fleet[p]||[{plate:'48 XX 01',driver:'Şoför'}]; return l[(useCnt[p]++) % l.length]; };
+
+  dates.forEach(date => {
+    outs.forEach(time => {
+      const k = `${date}|${time}|OUT`;
+      if (skipDup && exists.has(k)) { skipped++; return; }
+      const p = pickNextRotationPartner('OUT'), v = pickVeh(p);
+      state.trips.push({ id:'SF-'+String(nextNum++).padStart(3,'0'), pairId:null, date, time, dir:'OUT', rotationPartner:p, actualPartner:p, plate:v.plate, driver:v.driver, status:'Planlandı', note:'Toplu planlı shuttle', isBackup:false });
+      exists.add(k); created++;
+    });
+    ins.forEach(time => {
+      const k = `${date}|${time}|IN`;
+      if (skipDup && exists.has(k)) { skipped++; return; }
+      let p = null, pairId = null, plate = '', driver = '';
+      if (autoFIFO) {
+        const f = findFIFOOutboundFor(date, time);
+        if (f) { pairId = 'TUR-'+Math.random().toString(36).slice(2,6).toUpperCase(); f.pairId = pairId; p = f.actualPartner; plate = f.plate; driver = f.driver; paired++; }
+      }
+      if (!p) { p = pickNextRotationPartner('IN'); const v = pickVeh(p); plate = v.plate; driver = v.driver; }
+      state.trips.push({ id:'SF-'+String(nextNum++).padStart(3,'0'), pairId, date, time, dir:'IN', rotationPartner:p, actualPartner:p, plate, driver, status:'Planlandı', note: pairId?'Toplu FIFO dönüş':'Toplu planlı shuttle', isBackup:false });
+      exists.add(k); created++;
+    });
+  });
+
+  if (dates[dates.length-1] > document.getElementById('fEnd').value) document.getElementById('fEnd').value = dates[dates.length-1];
+  addAudit('Toplu Sefer Açıldı', `${dates[0]} – ${dates[dates.length-1]} arası ${created} sefer (${paired} FIFO turu) açıldı${skipped?`, ${skipped} mükerrer atlandı`:''}.`);
+  closeModal('bulkModal'); saveState(); render();
+  alert(`${created} sefer oluşturuldu (${paired} FIFO gidiş–dönüş turu)${skipped?`\n${skipped} mükerrer atlandı.`:''}`);
+}
+
+// Rezervasyon Formu & Listesi
+function openResModal(tripId){
+  const sorted = [...state.trips].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  if (!sorted.length) return alert('Önce en az bir sefer açın.');
+  const opts = sorted.map(t => {
+    const st = tripStats(t.id);
+    return `<option value="${t.id}" ${t.id===tripId?'selected':''}>${t.date.split('-').reverse().join('.')} ${t.time} · ${t.dir==='OUT'?'Datça→DLM':'DLM→Datça'} (${PARTNERS[t.actualPartner].name} · ${st.empty} boş)</option>`;
+  }).join('');
+  document.getElementById('resForm').reset();
+  document.getElementById('rTrip').innerHTML = opts;
+  document.getElementById('rRetTrip').innerHTML = '<option value="">Tek yön (Dönüş ekleme)</option>' + opts;
+  document.getElementById('rPax').value = 1;
+  document.getElementById('rLuggage').value = 1;
+  syncResPrice();
+  document.getElementById('resModal').classList.add('open');
+}
+
+function syncResPrice(){
+  const pax = Number(document.getElementById('rPax').value || 1);
+  const legs = document.getElementById('rRetTrip').value ? 2 : 1;
+  document.getElementById('rAmount').value = pax * legs * Number(state.settings.ticketPrice || 1200);
+}
+
+function saveReservation(e, copyWa){
+  if (e) e.preventDefault();
+  const form = document.getElementById('resForm');
+  if (!form.reportValidity()) return;
+  const tripId = document.getElementById('rTrip').value;
+  const retId  = document.getElementById('rRetTrip').value;
+  if (retId && retId === tripId) return alert('Dönüş seferi ana seferle aynı olamaz.');
+
+  const pax = Number(document.getElementById('rPax').value);
+  const st1 = tripStats(tripId);
+  if (pax > st1.empty) return alert(`Ana seferde yalnızca ${st1.empty} boş yer kaldı.`);
+  if (retId) {
+    const st2 = tripStats(retId);
+    if (pax > st2.empty) return alert(`Dönüş seferinde yalnızca ${st2.empty} boş yer kaldı.`);
+  }
+
+  const totalAmt = Number(document.getElementById('rAmount').value || 0);
+  const legAmt = retId ? Math.round(totalAmt / 2) : totalAmt;
+  const base = {
+    name: document.getElementById('rName').value.trim(),
+    phone: document.getElementById('rPhone').value.trim(),
+    nation: document.getElementById('rNation').value || 'TR',
+    idNo: document.getElementById('rIdNo').value.trim().toUpperCase(),
+    gender: document.getElementById('rGender').value || 'K',
+    flight: document.getElementById('rFlight').value.trim().toUpperCase(),
+    pickup: document.getElementById('rPickup').value.trim(),
+    pax, luggage: Number(document.getElementById('rLuggage').value || 0),
+    payMethod: document.getElementById('rPayMethod').value,
+    collector: document.getElementById('rCollector').value,
+    status: document.getElementById('rStatus').value,
+    note: document.getElementById('rNote').value.trim()
+  };
+
+  const id1 = 'RZ-' + String(state.reservations.length + 1).padStart(3,'0');
+  state.reservations.unshift({ id:id1, tripId, amount:legAmt, ...base });
+  const t1Obj = state.trips.find(x => x.id === tripId);
+  if (t1Obj && t1Obj.uetdsRef) t1Obj.uetdsDirty = true;
+  let id2 = null;
+  if (retId) {
+    id2 = 'RZ-' + String(state.reservations.length + 1).padStart(3,'0');
+    state.reservations.unshift({ id:id2, tripId:retId, amount:totalAmt-legAmt, ...base, note:(base.note?base.note+' · ':'')+'Çift yön dönüş' });
+    const t2Obj = state.trips.find(x => x.id === retId);
+    if (t2Obj && t2Obj.uetdsRef) t2Obj.uetdsDirty = true;
+  }
+  addAudit('Rezervasyon Alındı', `${id1}${id2?' + '+id2:''} · ${base.name} (${pax} kişi · ${fmtTL(totalAmt)})`);
+  closeModal('resModal'); saveState(); render();
+  if (copyWa) copyWhatsAppRes(id1, id2);
+}
+
+function openResListModal(filterTripId){
+  const list = filterTripId ? state.reservations.filter(r => r.tripId === filterTripId) : state.reservations;
+  const rows = list.map(r => {
+    const t = state.trips.find(x => x.id === r.tripId);
+    const col = r.collector === 'POOL' ? 'Ortak POS' : (PARTNERS[r.collector]?.name || '—');
+    const pend = r.status === 'Onay bekliyor';
+    return `<tr>
+      <td><b>${r.id}</b></td>
+      <td>${t ? `${t.date.split('-').reverse().join('.')} ${t.time}<br><span class="muted">${t.dir==='OUT'?'Datça→DLM':'DLM→Datça'}</span>` : r.tripId}</td>
+      <td><b>${r.name}</b><br><span class="muted">${r.phone||'—'}</span></td>
+      <td>${r.flight?`<b>${r.flight}</b><br>`:''}<span class="muted">${r.pickup||'Datça Merkez'}</span></td>
+      <td><b>${r.pax}</b></td>
+      <td><b>${fmtTL(r.amount)}</b><br><span class="muted">${r.payMethod||''}</span></td>
+      <td>${col}</td>
+      <td><span class="pill ${pend?'warn':''}">${r.status}</span></td>
+      <td style="white-space:nowrap">
+        ${pend ? `<button class="btn sm soft" onclick="approveReservation('${r.id}');openResListModal('${filterTripId||''}')">Onayla</button> ` : ''}
+        <button class="btn sm" onclick="copyWhatsAppRes('${r.id}')">📲</button>
+        <button class="btn sm danger" onclick="deleteRes('${r.id}','${filterTripId||''}')">Sil</button>
+      </td>
+    </tr>`;
+  }).join('');
+  document.getElementById('resListBody').innerHTML = rows
+    ? `<table><thead><tr><th>KOD</th><th>SEFER</th><th>YOLCU / TEL</th><th>UÇUŞ / NOKTA</th><th>KİŞİ</th><th>TUTAR</th><th>TAHSİL</th><th>DURUM</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
+    : '<div class="empty">Kayıtlı rezervasyon yok.</div>';
+  document.getElementById('resListModal').classList.add('open');
+}
+
+function approveReservation(id){
+  const r = state.reservations.find(x => x.id === id);
+  if (!r) return;
+  r.status = 'Kesin';
+  addAudit('Rezervasyon Onaylandı', `${r.id} (${r.name}) kesinleştirildi.`);
+  saveState(); render();
+}
+
+function deleteRes(id, filterTripId){
+  if (!confirm('Rezervasyon silinsin mi?')) return;
+  state.reservations = state.reservations.filter(r => r.id !== id);
+  addAudit('Rezervasyon Silindi', `${id} silindi.`);
+  saveState(); render();
+  openResListModal(filterTripId || '');
+}
+
+function copyWhatsAppRes(id, id2){
+  const r = state.reservations.find(x => x.id === id);
+  if (!r) return;
+  const t = state.trips.find(x => x.id === r.tripId);
+  const r2 = id2 ? state.reservations.find(x => x.id === id2) : null;
+  const t2 = r2 ? state.trips.find(x => x.id === r2.tripId) : null;
+  const msg = [
+    `🚐 *Datça ↔ Dalaman Ortak Shuttle Onayı*`,
+    `• Kod: ${r.id}${r2?' / '+r2.id:''}`,
+    `• Yolcu: ${r.name} (${r.pax} kişi${r.luggage?`, ${r.luggage} bagaj`:''})`,
+    t  ? `• Sefer: ${fmtDateTR(t.date)} ${t.time} (${t.dir==='OUT'?'Datça → DLM':'DLM → Datça'})` : '',
+    t2 ? `• Dönüş: ${fmtDateTR(t2.date)} ${t2.time} (${t2.dir==='OUT'?'Datça → DLM':'DLM → Datça'})` : '',
+    r.flight ? `• Uçuş: ${r.flight}` : '',
+    r.pickup ? `• Nokta: ${r.pickup}` : '',
+    `• Tutar: ${fmtTL(r2 ? r.amount+r2.amount : r.amount)} (${r.payMethod||'Standart'})`,
+    `• Durum: ${r.status}`
+  ].filter(Boolean).join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(()=>alert('WhatsApp onayı kopyalandı:\n\n'+msg)).catch(()=>prompt('Kopyalayın:',msg));
+  } else { prompt('Kopyalayın:', msg); }
+}
+
+// Yedek Ata
+function openBackupModal(tripId){
+  const t = state.trips.find(x => x.id === tripId);
+  if (!t) return;
+  document.getElementById('bkTripId').value = tripId;
+  document.getElementById('bkSummary').innerHTML = `<b>${t.id}</b> (${t.time} · ${t.dir==='OUT'?'Datça→DLM':'DLM→Datça'}) şu an <b>${PARTNERS[t.actualPartner].name}</b> üzerinde.`;
+  document.getElementById('bkPartner').innerHTML = PARTNER_ORDER.filter(id => id !== t.actualPartner).map(id => `<option value="${id}">${PARTNERS[id].name}</option>`).join('');
+  document.getElementById('bkFeeInfo').textContent = `Sefer geliri havuzda kalır. Sefer başına ${fmtTL(state.settings.backupFee)} sabit yedek hizmet bedeli rotasyon firmasına borç, yedek firmaya alacak yazılır.`;
+  document.getElementById('backupModal').classList.add('open');
+}
+
+function confirmBackup(e){
+  e.preventDefault();
+  const id = document.getElementById('bkTripId').value;
+  const newP = document.getElementById('bkPartner').value;
+  const block = document.getElementById('bkBlock').checked;
+  const t = state.trips.find(x => x.id === id);
+  if (!t) return;
+  const list = (block && t.pairId) ? state.trips.filter(x => x.pairId === t.pairId) : [t];
+  const v = (state.fleet[newP]||[{plate:'48 YD 01',driver:'Yedek Şoför'}])[0];
+  list.forEach(x => {
+    x.actualPartner = newP; x.plate = v.plate; x.driver = v.driver;
+    x.isBackup = (x.actualPartner !== x.rotationPartner);
+    if (x.uetdsRef) x.uetdsDirty = true;
+  });
+  addAudit('Yedek Firma Devri', `${list.map(x=>x.id).join(' + ')} → ${PARTNERS[newP].name} devredildi${list.some(x=>x.uetdsRef)?' (U-ETDS güncelleme gerekli)':''}.`);
+  closeModal('backupModal'); saveState(); render();
+}
+
+// U-ETDS MODÜLÜ
+function isValidIdNo(nation, idNo){
+  const v = (idNo || '').trim();
+  if (!v) return false;
+  if (!nation || nation === 'TR') return /^\d{11}$/.test(v);
+  return v.length >= 5;
+}
+
+function getUetdsStatus(t){
+  const res = state.reservations.filter(r => r.tripId === t.id);
+  const missing = res.filter(r => !isValidIdNo(r.nation || 'TR', r.idNo)).length;
+  if (t.uetdsRef && t.uetdsDirty) return { state:'DIRTY', cls:'red', label:'U-ETDS: Güncelleme Gerekli ⚠️', missing };
+  if (t.uetdsRef) return { state:'SENT', cls:'', label:`U-ETDS: Bildirildi (${t.uetdsRef})`, missing };
+  if (res.length && missing > 0) return { state:'MISSING', cls:'warn', label:`U-ETDS: Eksik Kimlik (${missing})`, missing };
+  return { state:'PENDING', cls:'gray', label:'U-ETDS: Bildirilmedi', missing };
+}
+
+function openUetdsModal(tripId){
+  const sorted = [...state.trips].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  if (!sorted.length) return alert('Önce en az bir sefer açın.');
+  const sel = document.getElementById('uTripSelect');
+  sel.innerHTML = sorted.map(t => {
+    const u = getUetdsStatus(t);
+    return `<option value="${t.id}" ${t.id===tripId?'selected':''}>${t.date.split('-').reverse().join('.')} ${t.time} · ${t.dir==='OUT'?'Datça→DLM':'DLM→Datça'} · ${t.plate} (${u.label})</option>`;
+  }).join('');
+  if (tripId) sel.value = tripId;
+  renderUetdsDetail();
+  document.getElementById('uetdsModal').classList.add('open');
+}
+
+function renderUetdsDetail(){
+  const id = document.getElementById('uTripSelect').value;
+  const t = state.trips.find(x => x.id === id);
+  if (!t) return;
+  const p = PARTNERS[t.actualPartner];
+  const f = (state.fleet[t.actualPartner]||[]).find(v => v.plate === t.plate) || {};
+  const res = state.reservations.filter(r => r.tripId === t.id);
+  const u = getUetdsStatus(t);
+
+  const paxRows = res.map((r, idx) => {
+    const ok = isValidIdNo(r.nation || 'TR', r.idNo);
+    return `<tr>
+      <td><b>${r.id}</b></td>
+      <td><b>${r.name}</b><br><span class="muted">${r.pax} kişi · ${r.phone||'—'}</span></td>
+      <td>
+        <select style="padding:6px;font-size:12px" onchange="updateResUetds('${r.id}','nation',this.value)">
+          ${['TR','GB','DE','RU','NL','US','OTHER'].map(n=>`<option value="${n}" ${(r.nation||'TR')===n?'selected':''}>${n}</option>`).join('')}
+        </select>
+      </td>
+      <td>
+        <input type="text" value="${r.idNo||''}" placeholder="${(r.nation||'TR')==='TR'?'11 haneli TC':'Pasaport No'}"
+          style="padding:6px 8px;font-size:12px;border-color:${ok?'#1e7b4d':'#d9534f'}"
+          onchange="updateResUetds('${r.id}','idNo',this.value)">
+      </td>
+      <td>
+        <select style="padding:6px;font-size:12px" onchange="updateResUetds('${r.id}','gender',this.value)">
+          <option value="K" ${(r.gender||'K')==='K'?'selected':''}>K</option>
+          <option value="E" ${r.gender==='E'?'selected':''}>E</option>
+        </select>
+      </td>
+      <td><span class="pill ${ok?'':'red'}">${ok?'Hazır':'Eksik'}</span></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('uetdsBody').innerHTML = `
+    <div style="background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;font-size:12.5px">
+      <div><span class="muted">Fiili Firma & Yetki Belgesi</span><br><b>${p.name}</b><br><span class="muted">${p.d2No}</span></div>
+      <div><span class="muted">Araç Plaka & Şoför</span><br><b>${t.plate}</b><br><span class="muted">${t.driver} (TC: ${f.driverTc||'Eksik'})</span></div>
+      <div><span class="muted">Güzergâh & Hareket</span><br><b>${t.dir==='OUT'?'Datça → DLM':'DLM → Datça'}</b><br><span class="muted">${fmtDateTR(t.date)} ${t.time}</span></div>
+      <div><span class="muted">U-ETDS Durumu</span><br><span class="pill ${u.cls}" style="margin-top:3px">${u.label}</span>${t.uetdsAt?`<br><span class="muted">${t.uetdsAt}</span>`:''}</div>
+    </div>
+
+    ${u.state==='DIRTY' ? `<div class="notice" style="margin:0 0 12px"><b>Dikkat:</b> Bu sefer daha önce <b>${t.uetdsRef}</b> koduyla bildirildi ancak sonrasında araç, şoför veya yolcu bilgisi değişti. Lütfen U-ETDS kaydını güncelleyin.</div>` : ''}
+
+    <div style="font-weight:700;font-size:13.5px;margin-bottom:6px">Sefer Yolcu Kimlik Listesi (${res.length} kayıt)</div>
+    <div class="table-wrap" style="margin-bottom:14px">
+      <table>
+        <thead><tr><th>KOD</th><th>YOLCU</th><th>UYRUK</th><th>TC / PASAPORT NO</th><th>CİNS.</th><th>DURUM</th></tr></thead>
+        <tbody>${paxRows || '<tr><td colspan="6" class="empty">Bu seferde henüz yolcu kaydı yok.</td></tr>'}</tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn primary" onclick="submitUetdsDemo('${t.id}')">${t.uetdsRef ? '🔄 U-ETDS Bildirimini Güncelle (Demo)' : '📡 U-ETDS\'ye Bildir (Demo)'}</button>
+      <button class="btn soft" onclick="exportUetdsFile('${t.id}','csv')">📄 U-ETDS CSV İndir</button>
+      <button class="btn" onclick="exportUetdsFile('${t.id}','json')">🧾 Web Servis JSON İndir</button>
+      ${t.uetdsRef ? `<button class="btn danger" onclick="cancelUetdsDemo('${t.id}')">Bildirimi İptal Et</button>` : ''}
+    </div>
+    <div class="muted" style="margin-top:10px">
+      Not: Bu ekrandaki bildirim butonu tarayıcı simülasyonudur. Canlı ortamda bakanlık U-ETDS (SOAP/XML) kullanıcı adı ve şifresi sunucu tarafına tanımlanarak gerçek bildirim numarası otomatik döner.
+    </div>
+  `;
+}
+
+function updateResUetds(resId, field, val){
+  const r = state.reservations.find(x => x.id === resId);
+  if (!r) return;
+  r[field] = val.trim().toUpperCase();
+  const t = state.trips.find(x => x.id === r.tripId);
+  if (t && t.uetdsRef) t.uetdsDirty = true;
+  saveState(); render(); renderUetdsDetail();
+}
+
+function submitUetdsDemo(tripId){
+  const t = state.trips.find(x => x.id === tripId);
+  if (!t) return;
+  const res = state.reservations.filter(r => r.tripId === tripId);
+  const missing = res.filter(r => !isValidIdNo(r.nation || 'TR', r.idNo));
+  if (missing.length > 0) {
+    return alert(`U-ETDS bildirimi için ${missing.length} kaydın TC Kimlik (11 hane) veya Pasaport numarası eksik/geçersiz. Lütfen kırmızı kutuları doldurun.`);
+  }
+  const ref = t.uetdsRef || ('UETDS-' + t.date.replace(/-/g,'') + '-' + Math.floor(1000 + Math.random()*9000));
+  t.uetdsRef = ref;
+  t.uetdsDirty = false;
+  t.uetdsAt = nowStamp();
+  addAudit('U-ETDS Bildirimi', `${t.id} (${t.plate}, ${res.length} yolcu kaydı) → ${ref} ile bildirildi.`);
+  saveState(); render(); renderUetdsDetail();
+  alert(`U-ETDS bildirimi tamamlandı (Demo).\nSefer Ref No: ${ref}`);
+}
+
+function cancelUetdsDemo(tripId){
+  const t = state.trips.find(x => x.id === tripId);
+  if (!t || !confirm('Bu seferin U-ETDS bildirimi iptal edilsin mi?')) return;
+  const old = t.uetdsRef;
+  delete t.uetdsRef; delete t.uetdsDirty; delete t.uetdsAt;
+  addAudit('U-ETDS İptal', `${t.id} için ${old} numaralı bildirim iptal edildi.`);
+  saveState(); render(); renderUetdsDetail();
+}
+
+function exportUetdsFile(tripId, fmt){
+  const t = state.trips.find(x => x.id === tripId);
+  if (!t) return;
+  const p = PARTNERS[t.actualPartner];
+  const f = (state.fleet[t.actualPartner]||[]).find(v => v.plate === t.plate) || {};
+  const res = state.reservations.filter(r => r.tripId === tripId);
+  let content = '', mime = 'application/json', ext = 'json';
+  if (fmt === 'csv') {
+    const header = 'seferId,uetdsRef,tarih,saat,guzergah,firma,yetkiBelge,plaka,sofor,soforTc,yolcuAd,uyruk,tcPasaport,cinsiyet,kisiSayisi,telefon';
+    const lines = res.map(r => [
+      t.id, t.uetdsRef||'', t.date, t.time, t.dir==='OUT'?'DATCA-DLM':'DLM-DATCA',
+      p.name, p.d2No, t.plate, t.driver, f.driverTc||'',
+      r.name, r.nation||'TR', r.idNo||'', r.gender||'K', r.pax, r.phone||''
+    ].map(x => `"${String(x).replace(/"/g,'""')}"`).join(','));
+    content = '\uFEFF' + [header, ...lines].join('\n');
+    mime = 'text/csv;charset=utf-8'; ext = 'csv';
+  } else {
+    content = JSON.stringify({
+      uetdsRef: t.uetdsRef || null,
+      firma: { unvan: p.name, yetkiBelgeNo: p.d2No },
+      sefer: { id: t.id, tarih: t.date, saat: t.time, cikis: t.dir==='OUT'?'Muğla/Datça':'Muğla/Dalaman Havalimanı', varis: t.dir==='OUT'?'Muğla/Dalaman Havalimanı':'Muğla/Datça', plaka: t.plate },
+      personel: [{ adSoyad: t.driver, tcKimlikNo: f.driverTc || '' }],
+      yolcular: res.map(r => ({ kod: r.id, adSoyad: r.name, uyruk: r.nation||'TR', tcPasaportNo: r.idNo||'', cinsiyet: r.gender||'K', kisi: r.pax, telefon: r.phone||'' }))
+    }, null, 2);
+  }
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `UETDS-${t.id}-${t.date}.${ext}`;
+  a.click();
+}
+
+// Ayarlar, Filo, Audit
+function openSettingsModal(){
+  const s = state.settings;
+  document.getElementById('sTicket').value = s.ticketPrice;
+  document.getElementById('sBackup').value = s.backupFee;
+  document.getElementById('sTourCost').value = s.tourBaseCost;
+  document.getElementById('sCommonPct').value = s.commonFundPct;
+  document.getElementById('sMaxWait').value = s.maxWaitHours;
+  document.getElementById('sCap').value = s.capacity;
+  document.getElementById('settingsModal').classList.add('open');
+}
+function saveSettings(e){
+  e.preventDefault();
+  state.settings.ticketPrice = Number(document.getElementById('sTicket').value);
+  state.settings.backupFee = Number(document.getElementById('sBackup').value);
+  state.settings.tourBaseCost = Number(document.getElementById('sTourCost').value);
+  state.settings.commonFundPct = Number(document.getElementById('sCommonPct').value);
+  state.settings.maxWaitHours = Number(document.getElementById('sMaxWait').value);
+  state.settings.capacity = Number(document.getElementById('sCap').value);
+  addAudit('Ayarlar Güncellendi', `Bilet ${fmtTL(state.settings.ticketPrice)}, Kapasite ${state.settings.capacity}, Yedek ${fmtTL(state.settings.backupFee)}`);
+  closeModal('settingsModal'); saveState(); render();
+}
+function openFleetModal(){
+  const rows = [];
+  PARTNER_ORDER.forEach(id => (state.fleet[id]||[]).forEach(v => rows.push(`<tr><td><b>${PARTNERS[id].name}</b><br><span class="muted">${PARTNERS[id].d2No}</span></td><td>${v.plate}</td><td>${v.driver}<br><span class="muted">TC: ${v.driverTc||'—'}</span></td><td>${state.settings.capacity} koltuk</td></tr>`)));
+  document.getElementById('fleetBody').innerHTML = `<table><thead><tr><th>FİRMA / D2</th><th>PLAKA</th><th>ŞOFÖR / TC</th><th>KAPASİTE</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  document.getElementById('fleetModal').classList.add('open');
+}
+function openAuditModal(){
+  document.getElementById('auditBody').innerHTML = `<table><thead><tr><th>ZAMAN</th><th>İŞLEM</th><th>DETAY</th></tr></thead><tbody>${state.audit.map(a=>`<tr><td style="white-space:nowrap">${a.time}</td><td><b>${a.action}</b></td><td>${a.detail}</td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('auditModal').classList.add('open');
+}
+
+// PERSONEL GİRİŞİ & KULLANICI YETKİLENDİRME (HER FİRMA KENDİ PERSONELİNİ BELİRLER)
+function openLoginModal(){
+  ensureUsers();
+  document.getElementById('lUser').value = '';
+  document.getElementById('lPin').value = '';
+  document.getElementById('quickLoginList').innerHTML = state.users
+    .filter(u => u.active)
+    .map(u => {
+      const isCur = u.id === state.activeUserId;
+      return `<button type="button" class="btn sm ${isCur?'primary':''}" style="flex-direction:column;align-items:flex-start;padding:8px 10px" onclick="quickLogin('${u.id}')">
+        <span><b>${u.name}</b></span>
+        <span style="font-size:11px;opacity:.85">${firmLabel(u.firm)} · ${ROLE_LABELS[u.role]||u.role}</span>
+      </button>`;
+    }).join('');
+  document.getElementById('loginModal').classList.add('open');
+}
+
+function submitLogin(e){
+  e.preventDefault();
+  const uname = document.getElementById('lUser').value.trim().toLowerCase();
+  const pin = document.getElementById('lPin').value.trim();
+  const found = state.users.find(u => u.username.toLowerCase() === uname && u.pin === pin);
+  if (!found) return alert('Kullanıcı adı veya PIN hatalı.');
+  if (!found.active) return alert('Bu personel hesabı firması tarafından pasife alınmış.');
+  state.activeUserId = found.id;
+  addAudit('Personel Girişi', `${found.name} (${firmLabel(found.firm)}) oturum açtı.`);
+  closeModal('loginModal'); saveState(); render();
+}
+
+function quickLogin(userId){
+  const found = state.users.find(u => u.id === userId && u.active);
+  if (!found) return;
+  state.activeUserId = found.id;
+  addAudit('Oturum Değişti', `${found.name} (${firmLabel(found.firm)} · ${ROLE_LABELS[found.role]}) hesabına geçildi.`);
+  closeModal('loginModal'); saveState(); render();
+}
+
+function openUsersModal(){
+  ensureUsers();
+  const cur = currentUser();
+  const canAdd = (cur.role === 'FIRM_ADMIN');
+  const createBox = document.getElementById('userCreateBox');
+  createBox.style.display = canAdd ? '' : 'none';
+
+  const note = document.getElementById('usersScopeNote');
+  if (cur.role === 'FIRM_ADMIN') {
+    note.textContent = `${firmLabel(cur.firm)} yöneticisi olarak yalnızca kendi firmanızın personelini ekleyip yetkilendirebilirsiniz.`;
+    document.getElementById('uFirm').innerHTML = `<option value="${cur.firm}">${firmLabel(cur.firm)}</option>`;
+    document.getElementById('uFirm').disabled = true;
+    applyRolePresetToForm();
+  } else if (cur.role === 'POOL_ADMIN') {
+    note.textContent = 'Havuz Yöneticisi tüm firmaların personelini denetim amaçlı görür; her firma kendi personelini kendi Firma Yöneticisi hesabıyla belirler.';
+  } else {
+    note.textContent = 'Salt okunur görünüm. Personel tanımlama ve yetki değişikliği yalnızca Firma Yöneticisi tarafından yapılır.';
+  }
+
+  renderUsersTable();
+  document.getElementById('usersModal').classList.add('open');
+}
+
+function applyRolePresetToForm(){
+  const role = document.getElementById('uRole').value;
+  const p = ROLE_PRESETS[role] || ROLE_PRESETS.OPERASYON;
+  document.getElementById('upTrip').checked = !!p.trip;
+  document.getElementById('upRes').checked = !!p.res;
+  document.getElementById('upBackup').checked = !!p.backup;
+  document.getElementById('upUetds').checked = !!p.uetds;
+  document.getElementById('upFinance').checked = !!p.finance;
+}
+
+function saveUser(e){
+  e.preventDefault();
+  const cur = currentUser();
+  if (cur.role !== 'FIRM_ADMIN') return alert('Yalnızca Firma Yöneticisi kendi firmasına personel ekleyebilir.');
+  const firm = cur.firm; // Kendi firmasına zorunlu kilit
+  const name = document.getElementById('uFullName').value.trim();
+  const username = document.getElementById('uUsername').value.trim().toLowerCase();
+  const pin = document.getElementById('uPin').value.trim();
+  const role = document.getElementById('uRole').value;
+  if (state.users.some(u => u.username.toLowerCase() === username)) return alert('Bu kullanıcı adı zaten kayıtlı.');
+
+  const id = 'U-' + (state.users.length + 1);
+  state.users.push({
+    id, name, username, pin, firm, role, active:true,
+    perms: {
+      trip: document.getElementById('upTrip').checked,
+      res: document.getElementById('upRes').checked,
+      backup: document.getElementById('upBackup').checked,
+      uetds: document.getElementById('upUetds').checked,
+      finance: document.getElementById('upFinance').checked
+    }
+  });
+  addAudit('Personel Tanımlandı', `${name} (${username}) · ${firmLabel(firm)} · ${ROLE_LABELS[role]}`);
+  document.getElementById('userForm').reset();
+  document.getElementById('uPin').value = '1234';
+  applyRolePresetToForm();
+  saveState(); renderUsersTable();
+}
+
+function renderUsersTable(){
+  const cur = currentUser();
+  // Her firma kendi personelini yönetir; Pool Admin herkesi salt okunur görür
+  const visible = cur.role === 'POOL_ADMIN'
+    ? state.users
+    : state.users.filter(u => u.firm === cur.firm);
+
+  const permLabels = [
+    ['trip','Sefer'], ['res','Rez'], ['backup','Yedek'], ['uetds','U-ETDS'], ['finance','Finans']
+  ];
+
+  const rows = visible.map(u => {
+    const editable = canManageFirmStaff(u.firm) && u.id !== cur.id;
+    const permHtml = permLabels.map(([k, lbl]) => {
+      const on = u.role === 'POOL_ADMIN' ? true : !!(u.perms && u.perms[k]);
+      return editable
+        ? `<button type="button" class="chip ${on?'active':''}" style="padding:3px 7px;font-size:11px" onclick="toggleUserPerm('${u.id}','${k}')">${lbl}</button>`
+        : `<span class="pill ${on?'':'gray'}" style="padding:2px 7px;font-size:11px">${lbl}</span>`;
+    }).join(' ');
+    return `<tr>
+      <td><b>${u.name}</b><br><span class="muted">@${u.username}${u.id===cur.id?' · (Aktif siz)':''}</span></td>
+      <td><b>${firmLabel(u.firm)}</b><br><span class="muted">${ROLE_LABELS[u.role]||u.role}</span></td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap">${permHtml}</div></td>
+      <td><span class="pill ${u.active?'':'red'}">${u.active?'Aktif':'Pasif'}</span></td>
+      <td style="white-space:nowrap">
+        ${editable ? `<button class="btn sm" onclick="toggleUserActive('${u.id}')">${u.active?'Pasife Al':'Aktifleştir'}</button> <button class="btn sm danger" onclick="deleteUser('${u.id}')">Sil</button>` : '<span class="muted">—</span>'}
+      </td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('usersTableBody').innerHTML = `
+    <table>
+      <thead><tr><th>PERSONEL</th><th>FİRMA / ROL</th><th>YETKİLER (TIKLA DEĞİŞTİR)</th><th>DURUM</th><th>İŞLEM</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="5" class="empty">Kayıtlı personel yok.</td></tr>'}</tbody>
+    </table>`;
+}
+
+function toggleUserPerm(userId, key){
+  const u = state.users.find(x => x.id === userId);
+  if (!u || !canManageFirmStaff(u.firm)) return alert('Yalnızca kendi firmanızın personel yetkisini değiştirebilirsiniz.');
+  u.perms = u.perms || {};
+  u.perms[key] = !u.perms[key];
+  addAudit('Yetki Güncellendi', `${u.name} (${firmLabel(u.firm)}) → ${key}: ${u.perms[key]?'Açık':'Kapalı'}`);
+  saveState(); renderUsersTable(); render();
+}
+
+function toggleUserActive(userId){
+  const u = state.users.find(x => x.id === userId);
+  if (!u || !canManageFirmStaff(u.firm)) return;
+  u.active = !u.active;
+  addAudit('Personel Durumu', `${u.name} ${u.active?'aktifleştirildi':'pasife alındı'}.`);
+  saveState(); renderUsersTable();
+}
+
+function deleteUser(userId){
+  const u = state.users.find(x => x.id === userId);
+  if (!u || !canManageFirmStaff(u.firm)) return;
+  if (!confirm(`${u.name} silinsin mi?`)) return;
+  state.users = state.users.filter(x => x.id !== userId);
+  addAudit('Personel Silindi', `${u.name} (${firmLabel(u.firm)}) kaldırıldı.`);
+  saveState(); renderUsersTable();
+}
+
+function toggleBox(id){ document.getElementById(id).classList.toggle('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+// İlk tarih aralığını demo günlerine ayarla
+document.getElementById('fStart').value = '2026-12-28';
+document.getElementById('fEnd').value = '2026-12-29';
+render();
+</script>
+</body>
+</html>
